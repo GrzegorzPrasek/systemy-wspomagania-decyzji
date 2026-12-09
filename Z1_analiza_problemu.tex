@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{coral}{HTML}{F28F6B}
+\definecolor{mist}{HTML}{EEF4F5}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Systemy wspomagania decyzji}
+\fancyhead[R]{\small\color{ink}Zadanie 1}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \color{ink}
+    \vspace*{1.2cm}
+    {\large POLITECHNIKA WARSZAWSKA\par}
+    \vspace{0.3cm}
+    {\normalsize Systemy wspomagania decyzji\par}
+
+    \vspace{2.2cm}
+    {\color{teal}\rule{\textwidth}{2pt}\par}
+    \vspace{0.65cm}
+    {\Large\bfseries ZADANIE 1\par}
+    \vspace{0.35cm}
+    {\Huge\bfseries Analiza problemu\par}
+    {\Huge\bfseries decyzyjnego\par}
+    \vspace{0.7cm}
+    {\Large Wybór pokoju na wynajem dla studenta\par}
+    {\large w Warszawie\par}
+    \vspace{0.65cm}
+    {\color{coral}\rule{0.22\textwidth}{4pt}\par}
+
+    \vfill
+    {\large\bfseries Autorzy\par}
+    \vspace{0.25cm}
+    {\large Jakub Kindracki\par}
+    {\large Mykhailo Shamrai\par}
+    {\large Grzegorz Prasek\par}
+    \vspace{1.2cm}
+    {\normalsize Rok akademicki 2026/2027\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Opis problemu}
+
+Student poszukujący pokoju na wynajem w Warszawie musi porównać wiele ofert, które różnią się całkowitym kosztem, lokalizacją, czasem dojazdu, powierzchnią i standardem. Informacje w ogłoszeniach mogą być niepełne, a najtańsza oferta nie musi najlepiej odpowiadać potrzebom danej osoby. Problem polega na uporządkowaniu dostępnych ofert zgodnie z wymaganiami studenta i wskazaniu tych, które warto rozważyć w pierwszej kolejności.
+
+Zakres analizy ograniczono do wynajmu umeblowanego pokoju jednoosobowego w Warszawie. System ma wspierać porównanie ofert dla konkretnego użytkownika; nie podejmuje za niego ostatecznej decyzji ani nie zastępuje weryfikacji warunków umowy.
+
+\section{Decydent}
+
+Decydentem jest student Politechniki Warszawskiej poszukujący pokoju na wynajem. To on określa własne wymagania i preferencje, w szczególności maksymalny budżet, akceptowalny czas dojazdu oraz znaczenie poszczególnych kryteriów. System przedstawia mu porównanie i ranking ofert, natomiast ostateczny wybór pozostaje po stronie studenta.
+
+\section{Cel decyzji}
+
+Celem decyzji jest wybór oferty pokoju, która najlepiej odpowiada potrzebom studenta przy uwzględnieniu jego ograniczeń finansowych i lokalizacyjnych. Wynikiem działania systemu będzie ranking wykonalnych ofert wraz z informacją, jak poszczególne kryteria wpłynęły na ich ocenę.
+
+\section{Warianty decyzyjne}
+
+Wariantami decyzyjnymi są konkretne, aktualne oferty wynajmu umeblowanych pokoi jednoosobowych na terenie Warszawy. Każda oferta jest opisana tym samym zestawem cech, o ile dane są dostępne. Zestaw wariantów może zmieniać się w czasie, ponieważ ogłoszenia bywają wycofywane lub aktualizowane.
+
+\section{Kryteria oceny}
+
+Oferty będą porównywane według następujących kryteriów:
+
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.17\textwidth}X@{}}
+    \toprule
+    \textbf{Kryterium} & \textbf{Preferowany kierunek} & \textbf{Sposób interpretacji} \\
+    \midrule
+    Całkowity koszt miesięczny & Minimalizacja & Suma czynszu oraz znanych opłat miesięcznych; brakujące opłaty są oznaczane. \\
+    Czas dojazdu na wybrany kampus PW & Minimalizacja & Szacowany czas dojazdu przy ustalonym środku transportu i porze dnia. \\
+    Powierzchnia pokoju & Maksymalizacja & Powierzchnia podana w ogłoszeniu. \\
+    Wysokość kaucji & Minimalizacja & Jednorazowy koszt wymagany przy rozpoczęciu najmu. \\
+    Wyposażenie i stan pokoju & Maksymalizacja & Ocena na ustalonej skali na podstawie informacji i zdjęć w ogłoszeniu. \\
+    \bottomrule
+\end{tabularx}
+
+Wagi kryteriów powinny być ustalane przez użytkownika, ponieważ ich ważność zależy od indywidualnych preferencji. Czas dojazdu należy liczyć do kampusu wskazanego przez studenta; w projekcie nie zakłada się, że wszyscy użytkownicy uczęszczają do tej samej lokalizacji.
+
+\section{Ograniczenia}
+
+Przed porównaniem ofert student może zdefiniować ograniczenia, które muszą być spełnione, aby oferta została uwzględniona w rankingu:
+
+\begin{itemize}
+    \item maksymalny całkowity koszt miesięczny,
+    \item maksymalny akceptowalny czas dojazdu na wskazany kampus,
+    \item termin rozpoczęcia najmu,
+    \item wymaganie dotyczące pokoju jednoosobowego i umeblowania.
+\end{itemize}
+
+Oferty niespełniające ograniczeń są oznaczane jako niewykonalne dla danego użytkownika, zamiast konkurować w rankingu z ofertami spełniającymi jego podstawowe wymagania.
+
+\section{Otoczenie decyzji}
+
+Decyzja jest podejmowana na warszawskim rynku najmu, na którym liczba i dostępność ofert zmieniają się w czasie. Dane wejściowe mogą być zbierane z publicznych ogłoszeń i obejmować m.in. cenę, lokalizację, powierzchnię, kaucję, wyposażenie oraz warunki najmu. Dla zachowania porównywalności każda oferta powinna być opisana według tego samego formularza, a data zebrania danych powinna zostać zapisana.
+
+Preferencje użytkownika są indywidualne. Ta sama oferta może więc uzyskać różne oceny u różnych studentów, nawet jeśli dane o pokoju pozostają takie same.
+
+\section{Niepewność}
+
+Problem jest obarczony niepewnością z kilku powodów:
+
+\begin{itemize}
+    \item oferta może przestać być dostępna lub zmienić cenę,
+    \item opłaty za media i inne koszty mogą nie być podane w ogłoszeniu,
+    \item rzeczywisty czas dojazdu zależy od pory dnia, wybranego środka transportu i ewentualnych utrudnień,
+    \item ocena stanu pokoju na podstawie ogłoszenia może różnić się od oceny po obejrzeniu go na miejscu.
+\end{itemize}
+
+System powinien pokazywać, które dane są niepełne lub szacunkowe. Brakujących wartości nie należy przedstawiać jako pewnych; użytkownik powinien móc zweryfikować istotne informacje przed podjęciem ostatecznej decyzji.
+
+\section{Klasyfikacja problemu}
+
+Rozpatrywany problem jest:
+
+\begin{itemize}
+    \item \textbf{wielokryterialny} -- oferty ocenia się jednocześnie według kilku kryteriów,
+    \item \textbf{dyskretny} -- wybór dotyczy skończonego zbioru konkretnych ogłoszeń,
+    \item \textbf{półustrukturyzowany} -- część danych jest mierzalna, natomiast preferencje i ocena standardu zależą od użytkownika,
+    \item \textbf{podejmowany w warunkach niepewności} -- dostępność i kompletność danych mogą się zmieniać,
+    \item \textbf{indywidualny} -- wagi kryteriów i ograniczenia określa konkretny student.
+\end{itemize}
+
+Jest to problem wspierany przez dane i model oceny: ogłoszenia dostarczają informacji o wariantach, a model porównuje je według preferencji użytkownika. System dostarcza rekomendację, ale nie zastępuje decydenta.
+
+\section{Podsumowanie}
+
+Zdefiniowany problem ma jasno określonego decydenta, cel, warianty, kryteria, ograniczenia, otoczenie oraz źródła niepewności. Przyjęty zakres pozwala w kolejnych etapach projektu opracować model porównywania ofert i prototyp systemu wspomagającego decyzję, bez automatycznego podejmowania jej za użytkownika.
+
+\end{document}

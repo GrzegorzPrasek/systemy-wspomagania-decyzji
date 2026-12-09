@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karta problemu decyzyjnego</title>
+<style>
+  :root { --ink:#17324D; --teal:#087E8B; --coral:#F28F6B; --mist:#EEF4F5; --muted:#5B6B7A; --line:#CFDDE0; }
+  @page { size: A4; margin: 2.2cm 2.3cm 2.2cm 2.3cm;
+    @top-left { content: "Systemy wspomagania decyzji"; font: 9pt "Cambria", serif; color: #17324D; vertical-align: bottom; padding-bottom: 4pt; border-bottom: 0.5pt solid #087E8B; }
+    @top-right { content: "Zadanie 1"; font: 9pt "Cambria", serif; color: #17324D; vertical-align: bottom; padding-bottom: 4pt; border-bottom: 0.5pt solid #087E8B; }
+    @bottom-center { content: counter(page); font: 9pt "Cambria", serif; color: #17324D; }
+  }
+  @page :first { @top-left { content: none; border: none; } @top-right { content: none; border: none; } @bottom-center { content: none; } }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Cambria", "Georgia", serif; font-size: 10.6pt; line-height: 1.42; color: #1d2630; background: #fff; margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-family: "Cambria", serif; }
+  h2 { font-size: 15pt; margin: 20pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; color: var(--teal); margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul { margin: 2pt 0 7pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 9pt; font-size: 9.6pt; break-inside: avoid; }
+  th { text-align: left; color: var(--ink); border-top: 1.2pt solid var(--ink); border-bottom: 0.7pt solid var(--ink); padding: 4pt 5pt; font-weight: bold; }
+  td { padding: 3.5pt 5pt; border-bottom: 0.4pt solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 1.2pt solid var(--ink); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .out td { color: #8a96a3; }
+  .key { background: var(--mist); border-radius: 6pt; padding: 9pt 12pt; margin: 6pt 0 10pt; color: var(--ink); font-size: 11.5pt; font-style: italic; }
+  .note { font-size: 9pt; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; break-inside: avoid; }
+  ul { break-inside: avoid; }
+  .card { background: var(--mist); border-radius: 6pt; padding: 7pt 10pt; }
+  .card h3 { margin-top: 2pt; }
+  .card ul { margin-bottom: 2pt; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: var(--muted); text-align: center; margin-top: 4pt; }
+  .tag { display: inline-block; font-size: 8.5pt; font-family: Calibri, Arial, sans-serif; background: var(--mist); color: var(--teal); border-radius: 3pt; padding: 0 4pt; }
+  .page-break { break-before: page; }
+  /* title page */
+  .title { height: 25cm; display: flex; flex-direction: column; color: var(--ink); }
+  .title .uni { font-size: 13pt; margin-top: 1cm; }
+  .title .subj { font-size: 11pt; margin-top: 4pt; }
+  .title .rule { height: 2pt; background: var(--teal); margin-top: 2.2cm; }
+  .title .z { font-size: 14pt; font-weight: bold; margin-top: 18pt; letter-spacing: .5pt; }
+  .title .big { font-size: 30pt; font-weight: bold; line-height: 1.1; margin-top: 8pt; }
+  .title .proj { font-size: 15pt; margin-top: 18pt; }
+  .title .proj b { color: var(--teal); }
+  .title .coral { width: 22%; height: 4pt; background: var(--coral); margin-top: 16pt; }
+  .title .spacer { flex: 1; }
+  .title .auth { font-size: 13pt; font-weight: bold; }
+  .title .names { font-size: 12.5pt; margin-top: 6pt; line-height: 1.5; }
+  .title .year { font-size: 11pt; margin-top: 1cm; }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <div class="uni">POLITECHNIKA WARSZAWSKA</div>
+  <div class="subj">Systemy wspomagania decyzji</div>
+  <div class="rule"></div>
+  <div class="z">ZADANIE 1</div>
+  <div class="big">Karta problemu<br>decyzyjnego</div>
+  <div class="proj"><b>RoomRadar</b> — wybór pokoju na wynajem dla studenta<br>w Warszawie</div>
+  <div class="coral"></div>
+  <div class="spacer"></div>
+  <div class="auth">Autorzy</div>
+  <div class="names">Jakub Kindracki<br>Wiktor Kobielski<br>Mykhailo Shamrai<br>Grzegorz Prasek</div>
+  <div class="year">Rok akademicki 2026/2027</div>
+</section>
+
+<!-- ============================================================ -->
+<h2 class="page-break">1. Decyzja i decydent</h2>
+
+<h3>Role</h3>
+<table>
+  <tr><th style="width:22%">Rola</th><th style="width:27%">Kto</th><th>Wpływ na decyzję</th></tr>
+  <tr><td><b>Decydent</b></td><td>Student szukający pokoju</td><td>Ustala ograniczenia i wagi kryteriów, wybiera ofertę i decyduje, czy rezerwować ją od razu. Ponosi skutki wyboru.</td></tr>
+  <tr><td>Współdecydent (często)</td><td>Rodzice lub opiekunowie współfinansujący najem</td><td>W praktyce wyznaczają górną granicę budżetu i mogą zablokować zbyt drogą ofertę.</td></tr>
+  <tr><td>Interesariusz</td><td>Wynajmujący (właściciel, pośrednik)</td><td>Określa warunki najmu i wybiera najemcę spośród chętnych, więc umowa dochodzi do skutku tylko za jego zgodą.</td></tr>
+  <tr><td>Interesariusz</td><td>Przyszli współlokatorzy</td><td>Wpływają na komfort mieszkania; czasem akceptują nowego lokatora.</td></tr>
+  <tr><td>Interesariusz</td><td>Uczelnia, samorząd studencki</td><td>Potencjalny partner, który udostępnia narzędzie studentom (np. pierwszego roku).</td></tr>
+  <tr><td>Operator systemu</td><td>Zespół projektu</td><td>Dostarcza dane i model; nie podejmuje decyzji za użytkownika.</td></tr>
+</table>
+<p><b>Kto faktycznie podejmuje decyzję?</b> Wybór oferty należy do studenta i to jego wspiera system. Decyzja ma jednak dwie strony: student wybiera pokój, ale umowa powstaje tylko wtedy, gdy wynajmujący go zaakceptuje. Gdy najem współfinansują rodzice, to oni w praktyce ustalają budżet. Dlatego budżet jest w systemie ograniczeniem twardym, a ostatnim krokiem zawsze jest kontakt z wynajmującym poza systemem.</p>
+
+<h3>Kluczowe pytanie decyzyjne</h3>
+<div class="key">„Którą z aktualnie dostępnych ofert pokoju wybrać, żeby najlepiej spełniała moje priorytety w granicach budżetu i czasu dojazdu, i czy zarezerwować ją od razu, czy poczekać na lepszą?”</div>
+
+<h3>Zakres i ograniczenia</h3>
+<div class="two">
+  <div>
+    <p><b>W zakresie</b></p>
+    <ul>
+      <li>umeblowane pokoje jednoosobowe w Warszawie,</li>
+      <li>porównanie ofert dla jednego, konkretnego studenta,</li>
+      <li>ranking z wyjaśnieniem i rekomendacja „rezerwuj teraz / czekaj”,</li>
+      <li>oznaczanie danych niepełnych i ofert podejrzanych.</li>
+    </ul>
+    <p><b>Poza zakresem</b></p>
+    <ul>
+      <li>całe mieszkania, akademiki, pokoje wieloosobowe,</li>
+      <li>negocjacje z wynajmującym i ocena prawna umowy,</li>
+      <li>automatyczne pobieranie ogłoszeń (w prototypie).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p><b>Ograniczenia twarde</b> (oferta musi je spełnić, żeby trafić do rankingu)</p>
+    <ul>
+      <li>maksymalny całkowity koszt miesięczny,</li>
+      <li>maksymalny czas dojazdu na uczelnię,</li>
+      <li>termin rozpoczęcia najmu,</li>
+      <li>pokój jednoosobowy i umeblowany.</li>
+    </ul>
+    <p style="margin:0">Oferty, które ich nie spełniają, są oznaczane jako niedopuszczalne i nie konkurują w rankingu z pozostałymi.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>2. Uzasadnienie</h2>
+
+<h3>Wartość dla użytkownika</h3>
+<ul>
+  <li><b>Oszczędność czasu:</b> zamiast ręcznego porównywania dziesiątek ogłoszeń w kilku serwisach student dostaje uporządkowaną listę.</li>
+  <li><b>Wybór zgodny z własnymi priorytetami:</b> ranking opiera się na wagach ustalonych przez studenta, a nie na kolejności ogłoszeń w serwisie.</li>
+  <li><b>Przejrzystość:</b> przy każdej ofercie widać, które kryteria podniosły, a które obniżyły jej ocenę.</li>
+  <li><b>Uczciwość wobec braków danych:</b> brakujące opłaty i inne szacunki są wyraźnie oznaczone, a nie podawane jako pewne.</li>
+  <li><b>Bezpieczeństwo:</b> system ostrzega przed ofertami o cechach typowych dla oszustw.</li>
+  <li><b>Odpowiedź na presję czasu:</b> system ocenia, czy oferta jest na tyle dobra na tle rynku, że warto rezerwować ją od razu.</li>
+</ul>
+
+<h3>Uzasadnienie biznesowe</h3>
+<p>Dla studenta system jest darmowy, bo student szuka pokoju rzadko i ma ograniczony budżet. Przychód pochodzi od stron, którym zależy na dotarciu do studentów:</p>
+<ul>
+  <li><b>weryfikacja ogłoszeń:</b> wynajmujący płaci za sprawdzenie tożsamości, kompletności kosztów i zdjęć, a oferta dostaje oznaczenie „zweryfikowana”, dzięki czemu szybciej znajduje najemcę;</li>
+  <li><b>prowizje partnerskie:</b> polecanie usług potrzebnych po wyborze pokoju (przeprowadzka, internet, ubezpieczenie);</li>
+  <li><b>licencje dla uczelni:</b> narzędzie jako element wsparcia studentów pierwszego roku i studentów z zagranicy;</li>
+  <li><b>raporty rynkowe:</b> zanonimizowane statystyki cen i dostępności pokoi w dzielnicach.</li>
+</ul>
+<p>Zasada nadrzędna: <b>miejsca w rankingu nie da się kupić</b>. Weryfikacja uzupełnia dane oferty, ale nie podnosi jej oceny. Neutralność rankingu jest główną przewagą nad portalami ogłoszeniowymi.</p>
+
+<h3>Inne uzasadnienie</h3>
+<ul>
+  <li><b>Społeczne:</b> największe ryzyko dotyczy osób, które nie znają miasta (studenci pierwszego roku i z zagranicy) i są najbardziej narażeni na oszustwa i złe decyzje pod presją czasu.</li>
+  <li><b>Dydaktyczne:</b> problem jest typowym przykładem dla SWD, bo łączy wiele kryteriów, niepewne dane i decyzję sekwencyjną („brać teraz czy czekać”).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>3. Warianty decyzji</h2>
+<p>Wariantami są konkretne, aktualne oferty opisane tym samym zestawem cech. Dodatkowym, zawsze obecnym wariantem jest <b>„nie wybieram teraz, czekam na nowe oferty”</b>. Zbiór ofert zmienia się w czasie, więc decyzja dotyczy zarówno tego, którą ofertę wybrać, jak i tego, kiedy ją wybrać. Przykładowy zbiór (dane fikcyjne):</p>
+<table>
+  <tr><th>Wariant</th><th>Opis</th><th>Status po filtrze ograniczeń</th></tr>
+  <tr><td>A</td><td>Ochota, 1850 zł, 20 min dojazdu, 12 m²</td><td>dopuszczalna</td></tr>
+  <tr><td>B</td><td>Bemowo, 1400 zł + nieznane opłaty, 45 min, 14 m²</td><td>dopuszczalna, koszt szacowany</td></tr>
+  <tr><td>E</td><td>Mokotów, 1700 zł, 30 min, 10 m²</td><td>dopuszczalna</td></tr>
+  <tr><td>F</td><td>Wola, 1950 zł, 25 min, 13 m²</td><td>dopuszczalna</td></tr>
+  <tr class="out"><td>C</td><td>Śródmieście, 2300 zł, 10 min, 11 m²</td><td>niedopuszczalna: przekracza budżet</td></tr>
+  <tr class="out"><td>D</td><td>Białołęka, 1400 zł, 65 min, 15 m²</td><td>niedopuszczalna: za długi dojazd</td></tr>
+  <tr><td>W</td><td>Czekanie na nowe oferty</td><td>zawsze dostępny; porównywany z ofertą najlepszą</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>4. Kryteria i preferencje</h2>
+<table>
+  <tr><th style="width:22%">Kryterium</th><th style="width:10%">Kierunek</th><th>Wskaźnik i sposób pomiaru</th><th class="num" style="width:11%">Waga dom.</th></tr>
+  <tr><td>Całkowity koszt miesięczny</td><td>min</td><td>Czynsz + znane opłaty [zł]; brakujące opłaty szacowane z podobnych ofert i oznaczane jako szacunek.</td><td class="num">30%</td></tr>
+  <tr><td>Czas dojazdu na uczelnię</td><td>min</td><td>Czas komunikacją miejską [min] do miejsca wskazanego przez studenta, w dzień roboczy z przyjazdem na 8:00.</td><td class="num">25%</td></tr>
+  <tr><td>Stan i wyposażenie</td><td>max</td><td>Skala 1–5: 1 – remont lub brak mebli, 3 – standard podstawowy, 5 – po remoncie, nowe wyposażenie. Ocenę wstępną nadaje użytkownik ze zdjęć, a po obejrzeniu ją poprawia.</td><td class="num">15%</td></tr>
+  <tr><td>Powierzchnia pokoju</td><td>max</td><td>Powierzchnia z ogłoszenia [m²].</td><td class="num">10%</td></tr>
+  <tr><td>Warunki umowy</td><td>max</td><td>Skala 0–3: po 1 pkt za umowę pisemną, wypowiedzenie ≤ 1 mies. i brak minimalnego okresu najmu.</td><td class="num">10%</td></tr>
+  <tr><td>Kaucja</td><td>min</td><td>Jednorazowy koszt na start najmu [zł].</td><td class="num">5%</td></tr>
+  <tr><td>Liczba współlokatorów</td><td>min</td><td>Liczba innych osób w mieszkaniu.</td><td class="num">5%</td></tr>
+</table>
+<p><b>Preferencje</b> są indywidualne i wyrażane na trzy sposoby:</p>
+<ul>
+  <li><b>ograniczenia twarde</b> (budżet, maksymalny dojazd, termin), które odrzucają oferty;</li>
+  <li><b>wagi kryteriów</b> ustawiane suwakami (sumują się do 100%). Wagi w tabeli to profil domyślny, który student zmienia;</li>
+  <li><b>próg „rezerwuj teraz”</b>: jak dobra na tle rynku musi być oferta, żeby system zalecił szybką rezerwację (domyślnie górne 10% podobnych ofert).</li>
+</ul>
+<p>Ta sama oferta może więc dostać różne oceny u różnych studentów, i jest to zamierzone.</p>
+
+<!-- ============================================================ -->
+<h2>5. Dane i niepewność</h2>
+
+<h3>Źródła danych</h3>
+<table>
+  <tr><th style="width:20%">Dane</th><th style="width:30%">Źródło</th><th>Sposób pozyskania i aktualizacja</th></tr>
+  <tr><td>Oferty pokoi</td><td>Otodom, OLX, grupy w mediach społecznościowych</td><td>W prototypie ręczne wprowadzanie przez jednolity formularz, z datą zebrania i linkiem do ogłoszenia. Automatyczne pobieranie tylko zgodnie z regulaminami serwisów.</td></tr>
+  <tr><td>Czasy dojazdu</td><td>Rozkład jazdy ZTM (otwarte dane GTFS) lub zewnętrzne API wyznaczania tras</td><td>Liczone raz dla pary „adres oferty – uczelnia” i zapisywane w bazie.</td></tr>
+  <tr><td>Statystyki rynku</td><td>Historia ofert zebranych w systemie; publiczne raporty o cenach najmu do kontroli</td><td>Mediany i rozkłady cen dla dzielnic i podobnych ofert, przeliczane po dodaniu nowych ofert.</td></tr>
+  <tr><td>Preferencje</td><td>Użytkownik</td><td>Formularz: ograniczenia, wagi, adres uczelni.</td></tr>
+  <tr><td>Ocena stanu, status oferty</td><td>Użytkownik</td><td>Ocena wstępna ze zdjęć, poprawiana po obejrzeniu; status: aktualna / obejrzana / nieaktualna.</td></tr>
+</table>
+
+<h3>Niepewność i sposób jej obsługi</h3>
+<table>
+  <tr><th style="width:36%">Źródło niepewności</th><th>Jak system ją traktuje</th></tr>
+  <tr><td>Brak opłat za media w ogłoszeniu</td><td>Szacunek z mediany podobnych ofert, pokazywany jako przedział i oznaczony „≈”. Ranking jest sprawdzany dla granic przedziału.</td></tr>
+  <tr><td>Oferta znika albo zmienia cenę</td><td>Każda oferta ma datę zebrania. Starsze dane są oznaczane, a oferta nieaktualna wypada z rankingu.</td></tr>
+  <tr><td>Przyszłe oferty są nieznane</td><td>System nie prognozuje konkretnych ofert. Porównuje bieżącą ofertę z rozkładem ocen podobnych ofert z ostatnich tygodni (percentyl).</td></tr>
+  <tr><td>Rzeczywisty czas dojazdu zależy od pory i utrudnień</td><td>Czas typowy dla porannego dojazdu; oferty z przesiadkami lub blisko limitu są oznaczane.</td></tr>
+  <tr><td>Stan pokoju na zdjęciach różni się od rzeczywistego</td><td>Ocena stanu jest wstępna, a po obejrzeniu pokoju użytkownik ją poprawia i ranking jest przeliczany.</td></tr>
+  <tr><td>Fałszywe ogłoszenia</td><td>Flagi ryzyka: cena znacznie poniżej mediany, prośba o kaucję przed obejrzeniem, brak możliwości obejrzenia, powtarzające się zdjęcia.</td></tr>
+</table>
+
+<h3>Przykład</h3>
+<p>Student PW (kampus główny) ustala budżet 2000 zł i maksymalny dojazd 50 min, przyjmuje wagi domyślne. Oferty C i D odpadają na etapie ograniczeń. Pozostałe są oceniane metodą sumy ważonej po normalizacji min–max każdego kryterium (dla kryteriów minimalizowanych skala odwrócona). Koszt oferty B przyjęto jako 1550 zł (1400 zł + szacowane opłaty ok. 150 zł).</p>
+<table>
+  <tr><th>Oferta</th><th class="num">Koszt [zł]</th><th class="num">Dojazd</th><th class="num">m²</th><th class="num">Kaucja</th><th class="num">Stan</th><th class="num">Współl.</th><th class="num">Umowa</th><th class="num">Wynik</th><th class="num">Miejsce</th></tr>
+  <tr><td><b>A</b> Ochota</td><td class="num">1850</td><td class="num">20 min</td><td class="num">12</td><td class="num">1700</td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num"><b>0,60</b></td><td class="num"><b>1</b></td></tr>
+  <tr><td><b>E</b> Mokotów</td><td class="num">1700</td><td class="num">30 min</td><td class="num">10</td><td class="num">1700</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td class="num">0,51</td><td class="num">2</td></tr>
+  <tr><td><b>F</b> Wola</td><td class="num">1950</td><td class="num">25 min</td><td class="num">13</td><td class="num">2000</td><td class="num">5</td><td class="num">1</td><td class="num">2</td><td class="num">0,48</td><td class="num">3</td></tr>
+  <tr><td><b>B</b> Bemowo</td><td class="num">≈ 1550</td><td class="num">45 min</td><td class="num">14</td><td class="num">1400</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">0,45</td><td class="num">4</td></tr>
+</table>
+<p><b>Interpretacja.</b> Oferta A wygrywa dzięki najkrótszemu dojazdowi (pełne 25 pkt proc. za to kryterium) i najlepszym warunkom umowy, mimo że jest jedną z droższych. B jest najtańsza i największa, ale ma najdłuższy dojazd i najsłabszy stan.</p>
+<p><b>Wpływ niepewności.</b> Jeśli koszt B przyjmie dowolną wartość z przedziału 1450–1700 zł, A pozostaje pierwsza, a B ostatnia. Zmienia się tylko kolejność E i F, które przy dolnej granicy przedziału mają remis. System pokazuje więc pozycje E i F jako niepewne, a pozycje A i B jako stabilne.</p>
+<p><b>„Rezerwować teraz czy czekać?”</b> Jeśli wynik A mieści się w górnych 10% ocen podobnych ofert zebranych w ostatnich tygodniach, system zaleca szybki kontakt z wynajmującym. W przeciwnym razie pokazuje A jako najlepszą bieżącą ofertę, ale sugeruje dalsze szukanie. Decyzję zawsze podejmuje student.</p>
+<p class="note">Wszystkie oferty są fikcyjne. Metoda sumy ważonej służy tu tylko do ilustracji; docelowa metoda zostanie wybrana w Zadaniu 3.</p>
+
+<!-- ============================================================ -->
+<h2>6. Szkic rozwiązania</h2>
+<p>System ma klasyczną trójwarstwową architekturę SWD (dane, model, interfejs) i jest systemem hybrydowym: sterowanym danymi (oferty, dojazdy, statystyki rynku) i modelem (ocena wielokryterialna). Schemat pokazuje, jak warstwy obsługują kolejne kroki procesu decyzyjnego studenta, od opisu dostępnych ofert do rekomendacji, co zrobić.</p>
+
+<figure>
+<svg viewBox="0 0 680 352" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif" role="img" aria-label="Schemat architektury i procesu decyzyjnego">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17324D"/></marker>
+    <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0703F"/></marker>
+  </defs>
+  <!-- lanes -->
+  <rect x="0" y="4" width="680" height="62" rx="6" fill="#FCE3D9"/>
+  <rect x="0" y="74" width="680" height="62" rx="6" fill="#EEF4F5"/>
+  <rect x="0" y="144" width="680" height="84" rx="6" fill="#D9ECEE"/>
+  <rect x="0" y="236" width="680" height="76" rx="6" fill="#E3E8EE"/>
+  <g font-size="10.5" font-weight="bold" fill="#17324D">
+    <text x="10" y="32">Student</text><text x="10" y="45" font-weight="normal" font-size="9.5">(decydent)</text>
+    <text x="10" y="102">Warstwa</text><text x="10" y="115">interfejsu</text>
+    <text x="10" y="183">Warstwa</text><text x="10" y="196">modelowa</text>
+    <text x="10" y="270">Warstwa</text><text x="10" y="283">danych</text>
+  </g>
+  <!-- user lane -->
+  <g font-size="10.5" fill="#17324D" text-anchor="middle">
+    <rect x="110" y="14" width="170" height="42" rx="6" fill="#fff" stroke="#E0703F"/>
+    <text x="195" y="32" font-weight="bold">Podaje ograniczenia</text><text x="195" y="46">i wagi kryteriów</text>
+    <rect x="300" y="14" width="170" height="42" rx="6" fill="#fff" stroke="#E0703F"/>
+    <text x="385" y="32" font-weight="bold">Porównuje oferty</text><text x="385" y="46">i ogląda wybrane pokoje</text>
+    <rect x="490" y="14" width="170" height="42" rx="6" fill="#fff" stroke="#E0703F"/>
+    <text x="575" y="32" font-weight="bold">Decyduje:</text><text x="575" y="46">rezerwuje albo czeka</text>
+  </g>
+  <!-- UI lane -->
+  <g font-size="10.5" fill="#17324D" text-anchor="middle">
+    <rect x="110" y="85" width="170" height="40" rx="6" fill="#fff" stroke="#087E8B"/>
+    <text x="195" y="102" font-weight="bold">Formularz preferencji</text><text x="195" y="116" font-size="9.5">aplikacja webowa</text>
+    <rect x="300" y="85" width="170" height="40" rx="6" fill="#fff" stroke="#087E8B"/>
+    <text x="385" y="102" font-weight="bold">Ranking z wyjaśnieniem</text><text x="385" y="116" font-size="9.5">wkład kryteriów, flagi „≈” i ryzyka</text>
+    <rect x="490" y="85" width="170" height="40" rx="6" fill="#fff" stroke="#087E8B"/>
+    <text x="575" y="102" font-weight="bold">Rekomendacja</text><text x="575" y="116" font-size="9.5">„rezerwuj teraz” / „możesz czekać”</text>
+  </g>
+  <!-- model lane -->
+  <g font-size="10.5" fill="#fff" text-anchor="middle">
+    <rect x="110" y="160" width="170" height="52" rx="6" fill="#087E8B"/>
+    <text x="195" y="180" font-weight="bold">1. Filtr ograniczeń</text><text x="195" y="195" font-size="9.5">odrzuca oferty niedopuszczalne</text>
+    <rect x="300" y="160" width="170" height="52" rx="6" fill="#087E8B"/>
+    <text x="385" y="180" font-weight="bold">2. Ocena wielokryterialna</text><text x="385" y="195" font-size="9.5">wagi studenta, szacunki i flagi</text>
+    <rect x="490" y="160" width="170" height="52" rx="6" fill="#087E8B"/>
+    <text x="575" y="180" font-weight="bold">3. Ocena na tle rynku</text><text x="575" y="195" font-size="9.5">percentyl wśród podobnych ofert</text>
+  </g>
+  <!-- data lane -->
+  <g font-size="10.5" fill="#fff" text-anchor="middle">
+    <rect x="110" y="248" width="170" height="52" rx="6" fill="#17324D"/>
+    <text x="195" y="268" font-weight="bold">Baza ofert</text><text x="195" y="283" font-size="9.5">formularz, data zebrania, status</text>
+    <rect x="300" y="248" width="170" height="52" rx="6" fill="#17324D"/>
+    <text x="385" y="268" font-weight="bold">Czasy dojazdu</text><text x="385" y="283" font-size="9.5">rozkład ZTM (GTFS) / API tras</text>
+    <rect x="490" y="248" width="170" height="52" rx="6" fill="#17324D"/>
+    <text x="575" y="268" font-weight="bold">Historia ofert</text><text x="575" y="283" font-size="9.5">statystyki i rozkłady cen</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#17324D" stroke-width="1.3" fill="none">
+    <line x1="195" y1="56" x2="195" y2="84" marker-end="url(#ar)"/>
+    <line x1="195" y1="125" x2="195" y2="159" marker-end="url(#ar)"/>
+    <line x1="280" y1="186" x2="299" y2="186" marker-end="url(#ar)"/>
+    <line x1="470" y1="186" x2="489" y2="186" marker-end="url(#ar)"/>
+    <line x1="385" y1="160" x2="385" y2="126" marker-end="url(#ar)"/>
+    <line x1="575" y1="160" x2="575" y2="126" marker-end="url(#ar)"/>
+    <line x1="385" y1="85" x2="385" y2="57" marker-end="url(#ar)"/>
+    <line x1="575" y1="85" x2="575" y2="57" marker-end="url(#ar)"/>
+    <line x1="195" y1="248" x2="195" y2="213" marker-end="url(#ar)"/>
+    <line x1="385" y1="248" x2="385" y2="213" marker-end="url(#ar)"/>
+    <line x1="575" y1="248" x2="575" y2="213" marker-end="url(#ar)"/>
+  </g>
+  <!-- feedback loop -->
+  <path d="M660,35 H672 V328 H195 V301" stroke="#E0703F" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arc)"/>
+  <text x="430" y="343" font-size="9.5" fill="#B4532A" text-anchor="middle">informacja zwrotna: poprawiona ocena stanu i status oferty → ranking przeliczany od nowa</text>
+</svg>
+<figcaption>Rys. 1. Architektura systemu RoomRadar i przebieg procesu decyzyjnego</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:24%">Etap procesu</th><th style="width:22%">Pytanie</th><th>Realizacja w systemie</th></tr>
+  <tr><td>Deskrypcja</td><td>Co jest na rynku?</td><td>Baza ofert z pełnym kosztem, dojazdem i datą zebrania.</td></tr>
+  <tr><td>Diagnoza</td><td>Dlaczego ta oferta jest wyżej?</td><td>Filtr ograniczeń i ranking z rozbiciem wyniku na kryteria.</td></tr>
+  <tr><td>Predykcja</td><td>Czy trafi się coś lepszego?</td><td>Porównanie oferty z rozkładem ocen podobnych ofert z historii.</td></tr>
+  <tr><td>Preskrypcja</td><td>Co zrobić?</td><td>Rekomendacja „rezerwuj teraz” lub „możesz czekać”; decyzja należy do studenta.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>7. Założenia przygotowania prototypu</h2>
+
+<h3>Elementy działające w trybie demonstracyjnym</h3>
+<div class="two">
+  <div>
+    <p><b>Działa w demo</b></p>
+    <ul>
+      <li>formularz wprowadzania ofert i baza ok. 30–50 rzeczywistych ofert zebranych ręcznie, z datą zebrania;</li>
+      <li>formularz preferencji: ograniczenia, wagi (suwaki), adres uczelni;</li>
+      <li>filtr ograniczeń i ranking z wykresem wkładu kryteriów;</li>
+      <li>oznaczanie danych szacowanych („≈”) i flagi ryzyka;</li>
+      <li>wskaźnik „rezerwuj teraz / czekaj” na podstawie percentyla;</li>
+      <li>aktualizacja oceny stanu po obejrzeniu i ponowne przeliczenie.</li>
+    </ul>
+  </div>
+  <div>
+    <p><b>Uproszczone lub pominięte</b></p>
+    <ul>
+      <li>czasy dojazdu policzone wcześniej i zapisane w bazie zamiast zapytań na żywo;</li>
+      <li>brak automatycznego pobierania ogłoszeń;</li>
+      <li>brak kont użytkowników, weryfikacji ogłoszeń i płatności;</li>
+      <li>statystyki rynku tylko z ofert zebranych w projekcie.</li>
+    </ul>
+    <p><b>Technologia (wstępnie):</b> Python, pandas, aplikacja webowa w Streamlit, dane w pliku CSV lub SQLite. Ostateczny wybór metod i narzędzi zostanie opisany w Zadaniu 3.</p>
+  </div>
+</div>
+<p><b>Scenariusz demonstracji:</b> (1) student wpisuje budżet 2000 zł, dojazd 50 min i wagi; (2) system odrzuca oferty niedopuszczalne i pokazuje ranking z wyjaśnieniem; (3) zmiana wag na żywo zmienia kolejność; (4) dla najlepszej oferty system pokazuje rekomendację „rezerwuj teraz” lub „czekaj”; (5) po „obejrzeniu” pokoju ocena stanu jest poprawiana i ranking się przelicza.</p>
+
+<h3>Organizacja pracy</h3>
+<table>
+  <tr><th style="width:26%">Osoba</th><th>Główny obszar odpowiedzialności</th></tr>
+  <tr><td>Jakub Kindracki</td><td>Warstwa danych: formularz ofert, zbieranie ofert, czasy dojazdu.</td></tr>
+  <tr><td>Wiktor Kobielski</td><td>Statystyki rynku, ocena „rezerwuj teraz / czekaj”, flagi ryzyka.</td></tr>
+  <tr><td>Mykhailo Shamrai</td><td>Warstwa modelowa: filtr ograniczeń, ocena wielokryterialna, analiza wrażliwości.</td></tr>
+  <tr><td>Grzegorz Prasek</td><td>Warstwa interfejsu, integracja całości, dokumentacja i prezentacja.</td></tr>
+</table>
+<ul>
+  <li><b>Narzędzia:</b> wspólne repozytorium Git, wspólne dokumenty projektu, komunikator zespołowy.</li>
+  <li><b>Rytm pracy:</b> cotygodniowe spotkanie (przegląd postępów i podział zadań), przegląd kodu przez drugą osobę przed włączeniem zmian.</li>
+  <li><b>Harmonogram:</b> kolejne etapy zgodnie z zadaniami cząstkowymi: założenia architektury (Z2), wybór metod i narzędzi (Z3), implementacja prototypu (Z4), prezentacja (Z5).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>8. Wykorzystanie GenAI i odpowiedzialność zespołu</h2>
+
+<h3>Jaki system i w jakim zakresie</h3>
+<p>Zespół korzysta z modelu językowego <b>Claude</b> (Anthropic), m.in. przez narzędzie Claude Code. Zakres użycia:</p>
+<ul>
+  <li>redakcja i porządkowanie tekstu karty oraz propozycja jej struktury;</li>
+  <li>propozycje kryteriów, źródeł niepewności i sposobów ich obsługi, traktowane jako materiał do dyskusji zespołu;</li>
+  <li>skrypt przeliczający przykład liczbowy, schemat architektury i skład dokumentu;</li>
+  <li>na kolejnych etapach: pomoc przy kodzie prototypu (szkice funkcji, testy, wyszukiwanie błędów).</li>
+</ul>
+
+<h3>Sposób weryfikacji</h3>
+<ul>
+  <li>każdy fragment wygenerowany z pomocą GenAI jest czytany i poprawiany przez zespół; zespół odpowiada za całą treść;</li>
+  <li>wyniki przykładu liczbowego są przeliczane niezależnie (arkusz kalkulacyjny);</li>
+  <li>informacje o źródłach danych (np. dostępność rozkładu ZTM w formacie GTFS) są sprawdzane bezpośrednio u źródła;</li>
+  <li>dokument nie zawiera liczb ani faktów, których zespół nie sprawdził; dane w przykładach są oznaczone jako fikcyjne;</li>
+  <li>kod prototypu jest testowany i przeglądany przez innego członka zespołu przed włączeniem do projektu.</li>
+</ul>
+
+<h3>Elementy przygotowane samodzielnie</h3>
+<ul>
+  <li>wybór problemu i jego zawężenie (pokój jednoosobowy, Warszawa, perspektywa studenta);</li>
+  <li>ograniczenia, kryteria i domyślne wagi, oparte na własnych doświadczeniach członków zespołu z szukaniem pokoju;</li>
+  <li>przykładowe oferty i scenariusz demonstracji;</li>
+  <li>koncepcja biznesowa i nazwa projektu, decyzje projektowe oraz podział pracy;</li>
+  <li>ocena, które propozycje GenAI przyjąć, zmienić lub odrzucić.</li>
+</ul>
+
+</body>
+</html>
