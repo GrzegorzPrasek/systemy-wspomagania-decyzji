@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wybór metod i prototyp</title>
+<style>
+  :root { --ink:#17324D; --teal:#087E8B; --coral:#F28F6B; --mist:#EEF4F5; --muted:#5B6B7A; --line:#CFDDE0; }
+  @page { size: A4; margin: 2.1cm 2.2cm 2.1cm 2.2cm;
+    @top-left { content: "Systemy wspomagania decyzji"; font: 9pt "Cambria", serif; color: #17324D; vertical-align: bottom; padding-bottom: 4pt; border-bottom: 0.5pt solid #087E8B; }
+    @top-right { content: "Wybór metod i narzędzi; prototyp"; font: 9pt "Cambria", serif; color: #17324D; vertical-align: bottom; padding-bottom: 4pt; border-bottom: 0.5pt solid #087E8B; }
+    @bottom-center { content: counter(page); font: 9pt "Cambria", serif; color: #17324D; }
+  }
+  @page :first { @top-left { content: none; border: none; } @top-right { content: none; border: none; } @bottom-center { content: none; } }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Cambria", "Georgia", serif; font-size: 10.4pt; line-height: 1.42; color: #1d2630; background: #fff; margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-family: "Cambria", serif; }
+  h2 { font-size: 15pt; margin: 18pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; color: var(--teal); margin: 11pt 0 4pt; break-after: avoid; }
+  h4 { font-size: 10.4pt; color: var(--ink); margin: 8pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul, ol { margin: 2pt 0 7pt; padding-left: 16pt; break-inside: avoid; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 9pt; font-size: 9.3pt; break-inside: avoid; }
+  th { text-align: left; color: var(--ink); border-top: 1.2pt solid var(--ink); border-bottom: 0.7pt solid var(--ink); padding: 3.5pt 5pt; font-weight: bold; }
+  td { padding: 3pt 5pt; border-bottom: 0.4pt solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 1.2pt solid var(--ink); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.hl td { background: #FCE3D9; }
+  tr.bad td { color: #A93226; }
+  .key { background: var(--mist); border-radius: 6pt; padding: 8pt 12pt; margin: 6pt 0 10pt; color: var(--ink); break-inside: avoid; }
+  .formula { font-family: "Cambria Math", "Cambria", serif; text-align: center; font-size: 11pt; margin: 6pt 0 8pt; color: var(--ink); }
+  .note { font-size: 8.8pt; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; break-inside: avoid; }
+  .card { background: var(--mist); border-radius: 6pt; padding: 7pt 10pt; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figure img.shot { border: 0.6pt solid var(--line); border-radius: 4pt; }
+  figcaption { font-size: 8.8pt; color: var(--muted); text-align: center; margin-top: 3pt; }
+  .ok { color: var(--teal); font-weight: bold; }
+  .part { color: #B07A10; font-weight: bold; }
+  .no { color: var(--muted); font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--mist); padding: 0 2pt; border-radius: 2pt; }
+  .page-break { break-before: page; }
+  .title { height: 25cm; display: flex; flex-direction: column; color: var(--ink); }
+  .title .uni { font-size: 13pt; margin-top: 1cm; }
+  .title .subj { font-size: 11pt; margin-top: 4pt; }
+  .title .rule { height: 2pt; background: var(--teal); margin-top: 2.2cm; }
+  .title .z { font-size: 14pt; font-weight: bold; margin-top: 18pt; letter-spacing: .5pt; }
+  .title .big { font-size: 28pt; font-weight: bold; line-height: 1.12; margin-top: 8pt; }
+  .title .proj { font-size: 15pt; margin-top: 18pt; }
+  .title .proj b { color: var(--teal); }
+  .title .coral { width: 22%; height: 4pt; background: var(--coral); margin-top: 16pt; }
+  .title .spacer { flex: 1; }
+  .title .auth { font-size: 13pt; font-weight: bold; }
+  .title .names { font-size: 12.5pt; margin-top: 6pt; line-height: 1.5; }
+  .title .year { font-size: 11pt; margin-top: 1cm; }
+  .toc { margin-top: 8pt; }
+  .toc div { display: flex; gap: 6pt; padding: 2pt 0; border-bottom: 0.4pt dotted var(--line); }
+  .toc div span:first-child { flex: 1; }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <div class="uni">POLITECHNIKA WARSZAWSKA</div>
+  <div class="subj">Systemy wspomagania decyzji</div>
+  <div class="rule"></div>
+  <div class="z">ZADANIA 3–4</div>
+  <div class="big">Wybór metod i narzędzi;<br>implementacja prototypu<br>systemu</div>
+  <div class="proj"><b>RoomRadar</b> — wybór pokoju na wynajem dla studenta<br>w Warszawie</div>
+  <div class="coral"></div>
+  <div class="spacer"></div>
+  <div class="auth">Autorzy</div>
+  <div class="names">Jakub Kindracki<br>Wiktor Kobielski<br>Mykhailo Shamrai<br>Grzegorz Prasek</div>
+  <div class="year">Rok akademicki 2026/2027</div>
+</section>
+
+<!-- ============================================================ -->
+<h2 class="page-break">Streszczenie</h2>
+<div class="key">
+<p style="margin-bottom:4pt">RoomRadar pomaga studentowi wybrać pokój i zdecydować, <b>czy zarezerwować go od razu, czy szukać dalej</b>. System łączy cztery metody:</p>
+<ol style="margin-bottom:4pt">
+  <li><b>filtr ograniczeń</b>, który odrzuca oferty przekraczające budżet, limit dojazdu lub termin;</li>
+  <li><b>addytywny model wartości wielokryterialnej (MAVT)</b> na stałych skalach odniesienia, z wagami studenta podanymi suwakami albo kolejnością kryteriów (ROC);</li>
+  <li><b>reguły wiedzy eksperckiej</b> wykrywające typowe oszustwa oraz <b>symulację Monte Carlo</b> dla danych niepewnych;</li>
+  <li><b>regułę optymalnego stopu</b>: prawdopodobieństwo, że przed terminem przeprowadzki pojawi się lepsza i osiągalna oferta.</li>
+</ol>
+<p style="margin:0">Prototyp to aplikacja webowa w Pythonie (Streamlit), z 16 testami automatycznymi i skryptem analitycznym, który wylicza wszystkie wyniki w tym raporcie. Prototyp działa na <b>fikcyjnym zbiorze 100 ofert</b>. Zastąpienie go ofertami zebranymi przez zespół to pierwszy krok dalszych prac.</p>
+</div>
+
+<div class="toc">
+  <div><span>1. Wybór metod</span><span>2</span></div>
+  <div><span>2. Proces decyzyjny</span><span>5</span></div>
+  <div><span>3. Architektura i narzędzia</span><span>6</span></div>
+  <div><span>4. Implementacja prototypu</span><span>8</span></div>
+  <div><span>5. Testowanie, walidacja i kalibracja</span><span>11</span></div>
+  <div><span>6. Interpretacja wyników</span><span>14</span></div>
+  <div><span>7. Wykorzystanie GenAI i odpowiedzialność zespołu</span><span>16</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>1. Wybór metod</h2>
+
+<h3>1.1. Wybór i uzasadnienie metod wspomagania decyzji</h3>
+<p>Z karty problemu (Zadanie 1) wynika, że problem jest wielokryterialny, dyskretny, sekwencyjny (decyzja „teraz czy czekać”), półstrukturyzowany, podejmowany w niepewności i indywidualny. Żadna pojedyncza metoda nie obejmuje wszystkich tych cech, dlatego system łączy kilka metod. Każda odpowiada na inną część problemu.</p>
+<table>
+  <tr><th style="width:24%">Metoda</th><th style="width:28%">Za co odpowiada</th><th>Dlaczego ta, a nie inna</th></tr>
+  <tr><td><b>Filtr ograniczeń</b> (reguła koniunkcyjna)</td><td>Odrzuca oferty niespełniające warunków koniecznych.</td><td>Budżet i termin są warunkami twardymi: oferta za 2300 zł przy budżecie 2000 zł nie może „nadrobić” niską kaucją. Metody kompensacyjne by na to pozwoliły, więc ograniczenia sprawdzane są przed oceną.</td></tr>
+  <tr><td><b>MAVT addytywny</b> z liniowymi funkcjami wartości na stałych skalach</td><td>Ranking ofert według preferencji studenta.</td><td>Wynik da się rozbić na wkład każdego kryterium, więc łatwo go wyjaśnić. Stałe skale zapobiegają odwracaniu rang i pozwalają porównać ofertę z historią. <b>AHP</b> odrzucono, bo wymaga 21 porównań parami kryteriów, a oferty zmieniają się codziennie. <b>TOPSIS</b> i normalizacja min–max zależą od bieżącego zbioru ofert (zob. 5.2). <b>ELECTRE/PROMETHEE</b> są trudniejsze do wyjaśnienia studentowi i również oceniają warianty względem siebie.</td></tr>
+  <tr><td><b>Wagi bezpośrednie</b> albo <b>ROC</b> (Rank Order Centroid)</td><td>Pozyskanie preferencji.</td><td>Suwaki są intuicyjne. ROC wystarcza, gdy student umie tylko uporządkować kryteria, i ma dobre właściwości przy braku dokładnych wag.</td></tr>
+  <tr><td><b>Reguły wiedzy eksperckiej</b> (JEŻELI–TO)</td><td>Flagi oszustw i niekompletnych danych.</td><td>Wzorce oszustw są znane (przedpłata przed obejrzeniem, cena znacznie poniżej rynku). Brakuje danych uczących dla modelu ML, a reguły są przejrzyste.</td></tr>
+  <tr><td><b>Symulacja Monte Carlo</b></td><td>Wpływ niepewnych danych na ranking.</td><td>Brakujące opłaty, wahania czasu dojazdu i stan znany tylko ze zdjęć mają różne rozkłady. Symulacja obsługuje je jednocześnie, bez założeń analitycznych.</td></tr>
+  <tr><td><b>Analiza wrażliwości</b> na wagi</td><td>Odporność rekomendacji na preferencje.</td><td>Pokazuje, o ile musiałaby się zmienić waga, żeby zmienił się lider, i od której preferencji rekomendacja najbardziej zależy.</td></tr>
+  <tr><td><b>Reguła optymalnego stopu</b></td><td>Decyzja „rezerwuj teraz / czekaj”.</td><td>Decyzja jest sekwencyjna: oferty pojawiają się po kolei i znikają. Reguła porównuje bieżącą ofertę z rozkładem ofert z historii i z czasem pozostałym do przeprowadzki.</td></tr>
+</table>
+<p>Według klasyfikacji z wykładu system jest <b>hybrydowy</b>: sterowany danymi (oferty, historia rynku), modelem (MAVT, Monte Carlo, optymalny stop) i wiedzą (reguły ryzyka).</p>
+
+<h3>1.2. Adekwatność metody do problemu decyzyjnego</h3>
+<table>
+  <tr><th style="width:30%">Cecha problemu (Zadanie 1)</th><th>Jak odpowiada na nią zestaw metod</th></tr>
+  <tr><td>wielokryterialny, częściowo sprzeczne kryteria</td><td>MAVT jawnie godzi kryteria przez wagi; wkład kryteriów pokazuje kompromis.</td></tr>
+  <tr><td>dyskretny, zmienny zbiór wariantów</td><td>Ocena każdej oferty jest niezależna od pozostałych (stałe skale), więc nowe i wycofane oferty nie zmieniają ocen reszty.</td></tr>
+  <tr><td>sekwencyjny, pod presją czasu</td><td>Reguła optymalnego stopu uwzględnia liczbę dni do przeprowadzki i tempo pojawiania się ofert.</td></tr>
+  <tr><td>półstrukturyzowany</td><td>Część danych jest mierzalna; preferencje i ocenę stanu podaje student. System doradza, a decyzja należy do studenta.</td></tr>
+  <tr><td>w warunkach niepewności</td><td>Szacunki opłat z przedziałem, Monte Carlo, flagi niepewnych danych, ostrzeżenie o wieku danych.</td></tr>
+  <tr><td>indywidualny</td><td>Ograniczenia, wagi i termin ustawia każdy użytkownik; ta sama oferta dostaje różne oceny u różnych osób.</td></tr>
+</table>
+
+<h3>1.3. Sposób uwzględnienia kryteriów, preferencji i ograniczeń</h3>
+<p><b>Ograniczenia.</b> Oferta jest dopuszczalna, gdy koszt ≤ budżet, dojazd ≤ limit, termin dostępności ≤ termin najmu oraz pokój jest jednoosobowy i umeblowany. Oferty niedopuszczalne trafiają do osobnej listy z podanym powodem.</p>
+<p><b>Kryteria i preferencje.</b> Wynik oferty <i>a</i> to suma ważona ocen cząstkowych:</p>
+<div class="formula">V(a) = Σ<sub>k</sub> w<sub>k</sub> · v<sub>k</sub>(x<sub>k</sub>(a)),&nbsp;&nbsp; Σ<sub>k</sub> w<sub>k</sub> = 1,&nbsp;&nbsp; v<sub>k</sub>(x) = clip( (x − x<sub>k</sub><sup>gorszy</sup>) / (x<sub>k</sub><sup>najlepszy</sup> − x<sub>k</sub><sup>gorszy</sup>), 0, 1 )</div>
+<p>Funkcje wartości są liniowe, a końce skal nie zależą od bieżących ofert. Wyznaczają je ograniczenia studenta i rozkład rynku z ostatnich 6 tygodni:</p>
+<table>
+  <tr><th>Kryterium</th><th>Kierunek</th><th>Koniec „najlepszy” (v = 1)</th><th>Koniec „najgorszy” (v = 0)</th><th class="num">Waga dom.</th></tr>
+  <tr><td>Całkowity koszt</td><td>min</td><td>5. percentyl kosztu na rynku (1119 zł)</td><td>budżet studenta (2000 zł)</td><td class="num">30%</td></tr>
+  <tr><td>Czas dojazdu</td><td>min</td><td>10 min</td><td>limit studenta (50 min)</td><td class="num">25%</td></tr>
+  <tr><td>Stan i wyposażenie</td><td>max</td><td>5</td><td>1</td><td class="num">15%</td></tr>
+  <tr><td>Powierzchnia</td><td>max</td><td>95. percentyl (15 m²)</td><td>5. percentyl (8 m²)</td><td class="num">10%</td></tr>
+  <tr><td>Warunki umowy</td><td>max</td><td>3</td><td>0</td><td class="num">10%</td></tr>
+  <tr><td>Kaucja</td><td>min</td><td>5. percentyl (995 zł)</td><td>95. percentyl (3300 zł)</td><td class="num">5%</td></tr>
+  <tr><td>Liczba współlokatorów</td><td>min</td><td>0</td><td>95. percentyl (4)</td><td class="num">5%</td></tr>
+</table>
+<p>Wagi student ustawia suwakami albo porządkuje kryteria od najważniejszego. Wtedy wagi liczone są metodą ROC: w<sub>i</sub> = (1/n)·Σ<sub>j=i..n</sub> 1/j, co dla 7 kryteriów daje 37%, 23%, 16%, 11%, 7%, 4%, 2%.</p>
+<p><b>Decyzja „teraz czy czekać”.</b> Niech F(s) oznacza odsetek ofert historycznych gorszych od bieżącego lidera, λ liczbę dopuszczalnych ofert pojawiających się dziennie, d liczbę dni do przeprowadzki, a q szansę, że lepszą ofertę uda się zdobyć (konkurencja innych chętnych). Wtedy:</p>
+<div class="formula">P(lepsza) = 1 − (1 − q · (1 − F(s)))<sup>λ·d</sup></div>
+<p>System zaleca <b>REZERWUJ TERAZ</b>, gdy P(lepsza) &lt; 50%, <b>OBEJRZYJ SZYBKO</b> dla 50–80% i <b>MOŻESZ POCZEKAĆ</b> powyżej 80%. Oferty z wysokim ryzykiem oszustwa nigdy nie są rekomendowane; jeśli są wyżej w rankingu, system wyświetla przy nich ostrzeżenie.</p>
+
+<!-- ============================================================ -->
+<h2>2. Proces decyzyjny</h2>
+
+<h3>2.1. Przypadek użycia</h3>
+<table>
+  <tr><th style="width:20%">Element</th><th>Opis</th></tr>
+  <tr><td>Kto</td><td>Student szukający umeblowanego pokoju jednoosobowego w Warszawie (decydent); pośrednio rodzice współfinansujący najem.</td></tr>
+  <tr><td>Kiedy</td><td>Od momentu rozpoczęcia poszukiwań do podpisania umowy, najczęściej we wrześniu i październiku, codziennie lub po pojawieniu się nowych ofert.</td></tr>
+  <tr><td>Cel</td><td>Wybrać ofertę najlepiej dopasowaną do własnych priorytetów i nie przegapić dobrej oferty przez zbyt długie czekanie.</td></tr>
+  <tr><td>Scenariusz główny</td><td>(1) Student ustawia budżet, limit dojazdu, termin i wagi. (2) Przegląda rekomendację i jej uzasadnienie. (3) Sprawdza ranking, wkład kryteriów i niepewność. (4) Kontaktuje się z wynajmującym i ogląda pokój. (5) Poprawia ocenę stanu; ranking się przelicza. (6) Rezerwuje albo szuka dalej.</td></tr>
+  <tr><td>Scenariusze alternatywne</td><td>Brak ofert spełniających ograniczenia: system sugeruje złagodzenie warunków. Najwyżej oceniona oferta ma flagi oszustwa: system ją pomija w rekomendacji i ostrzega. Oferta zniknęła: student oznacza ją jako nieaktualną.</td></tr>
+</table>
+
+<h3>2.2. Schemat procesu decyzyjnego</h3>
+<figure>
+<svg viewBox="0 0 680 236" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif" role="img" aria-label="Schemat procesu decyzyjnego">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17324D"/></marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0703F"/></marker>
+  </defs>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="20" width="150" height="62" rx="7" fill="#FCE3D9" stroke="#E0703F"/>
+    <text x="85" y="45" font-weight="bold" fill="#17324D">1. Ustala warunki i wagi</text><text x="85" y="61" font-size="9.5" fill="#17324D">budżet, dojazd, termin, wagi</text>
+    <rect x="180" y="20" width="150" height="62" rx="7" fill="#087E8B"/>
+    <text x="255" y="45" font-weight="bold" fill="#fff">2. Filtr ograniczeń</text><text x="255" y="61" font-size="9.5" fill="#fff">odrzuca oferty niedopuszczalne</text>
+    <rect x="350" y="20" width="150" height="62" rx="7" fill="#087E8B"/>
+    <text x="425" y="45" font-weight="bold" fill="#fff">3. Ocena i ranking</text><text x="425" y="61" font-size="9.5" fill="#fff">MAVT, wkład kryteriów</text>
+    <rect x="520" y="20" width="150" height="62" rx="7" fill="#087E8B"/>
+    <text x="595" y="45" font-weight="bold" fill="#fff">4. Ryzyko i niepewność</text><text x="595" y="61" font-size="9.5" fill="#fff">flagi oszustw, Monte Carlo</text>
+    <rect x="520" y="140" width="150" height="62" rx="7" fill="#087E8B"/>
+    <text x="595" y="165" font-weight="bold" fill="#fff">5. Ocena na tle rynku</text><text x="595" y="181" font-size="9.5" fill="#fff">P(lepsza oferta przed terminem)</text>
+    <rect x="350" y="140" width="150" height="62" rx="7" fill="#087E8B"/>
+    <text x="425" y="165" font-weight="bold" fill="#fff">6. Rekomendacja</text><text x="425" y="181" font-size="9.5" fill="#fff">rezerwuj / obejrzyj / czekaj</text>
+    <rect x="180" y="140" width="150" height="62" rx="7" fill="#FCE3D9" stroke="#E0703F"/>
+    <text x="255" y="165" font-weight="bold" fill="#17324D">7. Decyzja studenta</text><text x="255" y="181" font-size="9.5" fill="#17324D">kontakt, obejrzenie, rezerwacja</text>
+    <rect x="10" y="140" width="150" height="62" rx="7" fill="#FCE3D9" stroke="#E0703F"/>
+    <text x="85" y="165" font-weight="bold" fill="#17324D">8. Aktualizacja danych</text><text x="85" y="181" font-size="9.5" fill="#17324D">stan po obejrzeniu, status</text>
+  </g>
+  <g stroke="#17324D" stroke-width="1.3" fill="none">
+    <line x1="160" y1="51" x2="179" y2="51" marker-end="url(#a)"/>
+    <line x1="330" y1="51" x2="349" y2="51" marker-end="url(#a)"/>
+    <line x1="500" y1="51" x2="519" y2="51" marker-end="url(#a)"/>
+    <line x1="595" y1="82" x2="595" y2="139" marker-end="url(#a)"/>
+    <line x1="520" y1="171" x2="501" y2="171" marker-end="url(#a)"/>
+    <line x1="350" y1="171" x2="331" y2="171" marker-end="url(#a)"/>
+    <line x1="180" y1="171" x2="161" y2="171" marker-end="url(#a)"/>
+  </g>
+  <path d="M85,140 V111 H425 V83" stroke="#E0703F" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#ac)"/>
+  <text x="255" y="106" font-size="9.5" fill="#B4532A" text-anchor="middle">pętla informacji zwrotnej: ranking przeliczany po zmianie danych lub wag</text>
+  <g font-size="9.5" fill="#17324D">
+    <rect x="200" y="218" width="12" height="10" rx="2" fill="#FCE3D9" stroke="#E0703F"/><text x="217" y="227">student (decydent)</text>
+    <rect x="330" y="218" width="12" height="10" rx="2" fill="#087E8B"/><text x="347" y="227">system (automatycznie)</text>
+  </g>
+</svg>
+<figcaption>Rys. 1. Proces decyzyjny w RoomRadar</figcaption>
+</figure>
+
+<h3>2.3. Zakres automatyzacji i wspomagania decyzji</h3>
+<table>
+  <tr><th style="width:33%">Automatycznie (system)</th><th style="width:33%">Wspomagane (system doradza)</th><th>Wyłącznie decydent</th></tr>
+  <tr><td>szacowanie brakujących opłat; liczenie warunków umowy; filtr ograniczeń; ocena i ranking; flagi ryzyka; symulacja niepewności; analiza wrażliwości; P(lepsza)</td><td>wybór oferty do obejrzenia; decyzja „rezerwuj / czekaj”; dobór wag (podgląd wpływu zmian na żywo)</td><td>ustalenie ograniczeń i wag; ocena stanu po obejrzeniu; kontakt z wynajmującym; rezerwacja i podpisanie umowy; weryfikacja wynajmującego</td></tr>
+</table>
+
+<h3>2.4. Rola decydenta w procesie</h3>
+<p>Student <b>definiuje problem</b> (ograniczenia i wagi), <b>dostarcza wiedzy</b>, której system nie ma (stan pokoju po obejrzeniu, nowe oferty), oraz <b>podejmuje decyzję</b>. System nie rezerwuje pokoju ani nie kontaktuje się z wynajmującym. Każdą rekomendację uzasadnia, pokazuje jej niepewność i wskazuje, od której preferencji najbardziej zależy, więc student może się z nią świadomie nie zgodzić.</p>
+
+<!-- ============================================================ -->
+<h2>3. Architektura i narzędzia</h2>
+
+<h3>3.1. Aktualizacja architektury SWD</h3>
+<p>Trzy warstwy z Zadania 1 (dane, model, interfejs) pozostały, ale prace nad prototypem wymusiły kilka zmian:</p>
+<table>
+  <tr><th style="width:32%">Zmiana</th><th>Powód</th></tr>
+  <tr><td>Dodana <b>baza wiedzy</b> (reguły ryzyka) w warstwie danych</td><td>Oferta-oszustwo w danych testowych trafiła na 1. miejsce rankingu; potrzebny był osobny mechanizm, który ją wykluczy z rekomendacji.</td></tr>
+  <tr><td>Dodany <b>moduł niepewności</b> (Monte Carlo, wrażliwość)</td><td>W karcie niepewność była tylko oznaczana; prototyp mierzy jej wpływ na ranking.</td></tr>
+  <tr><td>„Ocena na tle rynku” liczona tylko na <b>ofertach historycznych</b></td><td>Porównanie z bieżącymi ofertami zawyżało ocenę lidera (zob. 5.3).</td></tr>
+  <tr><td>Stały próg percentyla zastąpiony <b>regułą optymalnego stopu</b></td><td>Stały próg prawie zawsze dawał „rezerwuj teraz” (zob. 5.3).</td></tr>
+  <tr><td>Normalizacja min–max zastąpiona <b>stałymi skalami</b></td><td>Min–max zmieniał kolejność ofert po usunięciu innej oferty (zob. 5.2).</td></tr>
+</table>
+
+<h3>3.2. Komponenty systemu, ich funkcje i przepływy danych</h3>
+<figure>
+<svg viewBox="0 0 680 296" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif" role="img" aria-label="Komponenty systemu">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17324D"/></marker>
+  <marker id="bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0703F"/></marker></defs>
+  <rect x="0" y="4" width="680" height="70" rx="6" fill="#EEF4F5"/>
+  <rect x="0" y="82" width="680" height="110" rx="6" fill="#D9ECEE"/>
+  <rect x="0" y="200" width="680" height="90" rx="6" fill="#E3E8EE"/>
+  <g font-size="10.5" font-weight="bold" fill="#17324D">
+    <text x="10" y="36">Interfejs</text><text x="10" y="132">Model</text><text x="10" y="240">Dane i</text><text x="10" y="253">wiedza</text>
+  </g>
+  <rect x="110" y="14" width="550" height="50" rx="6" fill="#fff" stroke="#087E8B"/>
+  <g text-anchor="middle" fill="#17324D"><text x="385" y="34" font-size="10.5" font-weight="bold">app.py (Streamlit)</text>
+  <text x="385" y="50" font-size="9.5">preferencje · rekomendacja · ranking · wkład kryteriów · niepewność · wrażliwość · rynek · edycja ofert</text></g>
+  <g text-anchor="middle" fill="#fff">
+    <rect x="110" y="94" width="130" height="86" rx="6" fill="#087E8B"/>
+    <text x="175" y="116" font-size="10.5" font-weight="bold">model.py</text>
+    <text x="175" y="133" font-size="9">filtr ograniczeń</text><text x="175" y="146" font-size="9">skale odniesienia</text><text x="175" y="159" font-size="9">ocena MAVT</text><text x="175" y="172" font-size="9">wyjaśnienia</text>
+    <rect x="260" y="94" width="130" height="86" rx="6" fill="#087E8B"/>
+    <text x="325" y="116" font-size="10.5" font-weight="bold">niepewnosc.py</text>
+    <text x="325" y="136" font-size="9">Monte Carlo</text><text x="325" y="149" font-size="9">wrażliwość na wagi</text>
+    <rect x="410" y="94" width="130" height="86" rx="6" fill="#087E8B"/>
+    <text x="475" y="116" font-size="10.5" font-weight="bold">rekomendacja.py</text>
+    <text x="475" y="136" font-size="9">percentyl rynku</text><text x="475" y="149" font-size="9">P(lepsza), decyzja</text><text x="475" y="162" font-size="9">uzasadnienie</text>
+  </g>
+  <g text-anchor="middle" fill="#17324D">
+    <rect x="560" y="94" width="100" height="86" rx="6" fill="#fff" stroke="#087E8B" stroke-dasharray="4 2"/>
+    <text x="610" y="116" font-size="10.5" font-weight="bold">config.py</text>
+    <text x="610" y="136" font-size="9">kryteria, wagi</text><text x="610" y="149" font-size="9">ROC, parametry</text>
+  </g>
+  <g text-anchor="middle" fill="#fff">
+    <rect x="110" y="212" width="330" height="66" rx="6" fill="#17324D"/>
+    <text x="275" y="234" font-size="10.5" font-weight="bold">dane.py</text>
+    <text x="275" y="251" font-size="9">szacunek brakujących opłat · warunki umowy 0–3 · wiek danych</text>
+    <text x="275" y="265" font-size="9">reguły ryzyka (baza wiedzy) · uwagi o niepewności</text>
+    <rect x="460" y="212" width="200" height="66" rx="6" fill="#17324D"/>
+    <text x="560" y="234" font-size="10.5" font-weight="bold">oferty.csv, meta.txt</text>
+    <text x="560" y="251" font-size="9">oferty bieżące i historyczne</text><text x="560" y="265" font-size="9">+ zmiany użytkownika w sesji</text>
+  </g>
+  <g stroke="#17324D" stroke-width="1.3" fill="none">
+    <line x1="460" y1="245" x2="441" y2="245" marker-end="url(#b)"/>
+    <line x1="175" y1="212" x2="175" y2="181" marker-end="url(#b)"/>
+    <line x1="240" y1="137" x2="259" y2="137" marker-end="url(#b)"/>
+    <line x1="390" y1="137" x2="409" y2="137" marker-end="url(#b)"/>
+    <line x1="175" y1="94" x2="175" y2="65" marker-end="url(#b)"/>
+    <line x1="325" y1="94" x2="325" y2="65" marker-end="url(#b)"/>
+    <line x1="475" y1="94" x2="475" y2="65" marker-end="url(#b)"/>
+  </g>
+  <line x1="560" y1="137" x2="541" y2="137" stroke="#087E8B" stroke-width="1.2" stroke-dasharray="4 2" marker-end="url(#b)"/>
+  <path d="M655,64 V76 H672 V200 H560 V211" stroke="#E0703F" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#bc)"/>
+  <text x="668" y="140" font-size="9" fill="#B4532A" text-anchor="middle" transform="rotate(90 668 140)">edycja ofert</text>
+</svg>
+<figcaption>Rys. 2. Komponenty prototypu i przepływ danych</figcaption>
+</figure>
+<table>
+  <tr><th style="width:20%">Komponent</th><th style="width:38%">Wejście</th><th>Wyjście</th></tr>
+  <tr><td><code>dane.py</code></td><td>oferty z pliku i zmiany z sesji</td><td>oferty z kosztem (szacunek + przedział), warunkami umowy, flagami ryzyka, uwagami</td></tr>
+  <tr><td><code>model.py</code></td><td>oferty, preferencje, historia z 6 tygodni</td><td>status dopuszczalności z powodem, skale, oceny v<sub>k</sub>, wkłady w<sub>k</sub>·v<sub>k</sub>, wynik, ranking</td></tr>
+  <tr><td><code>niepewnosc.py</code></td><td>ranking ofert wiarygodnych, skale, rozkład znanych opłat</td><td>P(1. miejsce), przedział miejsc i wyniku, P(przekroczenia budżetu); progi zmiany lidera dla wag</td></tr>
+  <tr><td><code>rekomendacja.py</code></td><td>ranking, wyniki ofert historycznych, termin, MC</td><td>decyzja, F(s), λ·d, P(lepsza), uzasadnienie i ostrzeżenia</td></tr>
+  <tr><td><code>app.py</code></td><td>wszystko powyżej</td><td>widoki dla studenta; zmiany ofert zapisywane w sesji i przeliczane od razu</td></tr>
+</table>
+
+<h3>3.3. Dobór i uzasadnienie narzędzi informatycznych</h3>
+<table>
+  <tr><th style="width:21%">Narzędzie</th><th style="width:26%">Zastosowanie</th><th>Uzasadnienie</th></tr>
+  <tr><td>Python 3.12</td><td>cały system</td><td>Język znany całemu zespołowi; bogate biblioteki do analizy danych.</td></tr>
+  <tr><td>pandas, NumPy</td><td>dane, model, Monte Carlo</td><td>Operacje na tabelach ofert; symulacja 2000 scenariuszy jako jedna operacja macierzowa (ułamek sekundy).</td></tr>
+  <tr><td>Streamlit</td><td>interfejs webowy</td><td>Aplikacja webowa bez osobnego frontendu; każda zmiana suwaka od razu przelicza model. Rozważany Power BI nie obsługuje logiki MC i optymalnego stopu, a Django + React wymagałby wielokrotnie więcej pracy.</td></tr>
+  <tr><td>Altair, matplotlib</td><td>wykresy</td><td>Altair w aplikacji (interaktywne podpowiedzi), matplotlib do raportu (statyczne wykresy).</td></tr>
+  <tr><td>pytest + AppTest</td><td>testy</td><td>Testy modelu i uruchomienia aplikacji w różnych scenariuszach bez przeglądarki.</td></tr>
+  <tr><td>CSV</td><td>przechowywanie ofert</td><td>Wystarczy dla setek ofert; łatwy do ręcznego uzupełniania. Przy wdrożeniu do zastąpienia bazą SQLite lub PostgreSQL.</td></tr>
+  <tr><td>Git, GitHub</td><td>praca zespołowa</td><td>Wersjonowanie kodu i dokumentów, przegląd zmian.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>4. Implementacja prototypu</h2>
+
+<h3>4.1. Zakres zrealizowanej funkcjonalności</h3>
+<table>
+  <tr><th style="width:52%">Funkcja zaplanowana w Zadaniu 1</th><th style="width:14%">Status</th><th>Uwagi</th></tr>
+  <tr><td>Formularz wprowadzania ofert</td><td class="ok">zrobione</td><td>Zakładka „Moje oferty” → „Dodaj nową ofertę”.</td></tr>
+  <tr><td>Formularz preferencji (ograniczenia, wagi)</td><td class="ok">zrobione</td><td>Suwaki albo kolejność kryteriów (ROC).</td></tr>
+  <tr><td>Filtr ograniczeń i ranking z wkładem kryteriów</td><td class="ok">zrobione</td><td>Plus lista odrzuconych ofert z powodami.</td></tr>
+  <tr><td>Oznaczanie danych szacowanych i flagi ryzyka</td><td class="ok">zrobione</td><td>„≈” przy koszcie, 4 reguły ryzyka, 2 poziomy.</td></tr>
+  <tr><td>Wskaźnik „rezerwuj teraz / czekaj”</td><td class="ok">zrobione</td><td>Reguła optymalnego stopu zamiast percentyla.</td></tr>
+  <tr><td>Aktualizacja oceny po obejrzeniu i przeliczenie</td><td class="ok">zrobione</td><td>Edycja stanu, statusu i flagi „obejrzana”.</td></tr>
+  <tr><td>Analiza niepewności i wrażliwości</td><td class="ok">zrobione</td><td>Ponad plan z Zadania 1.</td></tr>
+  <tr><td>Baza 30–50 rzeczywistych ofert zebranych ręcznie</td><td class="part">zastępczo</td><td>Fikcyjny zbiór 100 ofert z generatora; prawdziwe oferty wchodzą w tym samym formacie.</td></tr>
+  <tr><td>Czasy dojazdu z rozkładu ZTM / API tras</td><td class="part">uproszczone</td><td>Czasy wpisane w dane, bez zapytań do zewnętrznego serwisu.</td></tr>
+  <tr><td>Automatyczne pobieranie ogłoszeń, konta, weryfikacja, płatności</td><td class="no">poza zakresem</td><td>Zgodnie z kartą problemu.</td></tr>
+</table>
+
+<h3>4.2. Dane wejściowe i parametry modelu decyzyjnego</h3>
+<p><b>Dane.</b> Zbiór zawiera 100 ofert: 30 bieżących i 70 historycznych (wycofanych w ciągu ostatnich 6 tygodni), z 14 dzielnic. W 24% ofert nie podano opłat; mediana znanych opłat wynosi 200 zł (kwartyle 168–220 zł). Generator dodaje wzorce oszustw (bardzo niska cena, przedpłata, brak możliwości obejrzenia). Oferty A–F to przykład z karty problemu. <b>Wszystkie dane są fikcyjne.</b></p>
+<table>
+  <tr><th style="width:34%">Parametr</th><th class="num" style="width:14%">Wartość</th><th>Rola i sposób ustalenia</th></tr>
+  <tr><td>Wagi domyślne</td><td class="num">30/25/15/10/10/5/5</td><td>Profil startowy z Zadania 1; student je zmienia.</td></tr>
+  <tr><td>Okno historii rynku</td><td class="num">42 dni</td><td>Tło do oceny „teraz czy czekać” i skal odniesienia; kalibracja w 5.3.</td></tr>
+  <tr><td>q – szansa zdobycia lepszej oferty</td><td class="num">0,5</td><td>Założenie: co druga dobra oferta zostaje zajęta przez kogoś innego; wrażliwość w 5.4.</td></tr>
+  <tr><td>Progi P(lepsza)</td><td class="num">50% / 80%</td><td>Granice decyzji rezerwuj / obejrzyj / czekaj.</td></tr>
+  <tr><td>Próg „podejrzanie tanio”</td><td class="num">70% mediany</td><td>Względem mediany kosztu w dzielnicy; kalibracja w 5.3.</td></tr>
+  <tr><td>Liczba symulacji MC</td><td class="num">2000 (1500 w aplikacji)</td><td>Kalibracja w 5.3.</td></tr>
+  <tr><td>Niepewność dojazdu</td><td class="num">×0,9–1,2 (1,35)</td><td>Rozkład trójkątny; górna granica 1,35 przy 2+ przesiadkach.</td></tr>
+  <tr><td>Niepewność stanu</td><td class="num">±1 pkt</td><td>Tylko dla pokoi nieobejrzanych (P = 25/50/25%).</td></tr>
+</table>
+
+<h3>4.3. Realizacja podstawowego procesu decyzyjnego</h3>
+<ol>
+  <li><b>Przygotowanie danych</b> (<code>dane.przygotuj</code>): brakujące opłaty zastępowane medianą z przedziałem kwartyli, liczenie punktów za umowę, flagi ryzyka i uwagi.</li>
+  <li><b>Filtr ograniczeń</b> (<code>model.filtr_ograniczen</code>): status i powody odrzucenia dla każdej oferty.</li>
+  <li><b>Skale i ocena</b> (<code>model.zakresy_odniesienia</code>, <code>model.ocen</code>): v<sub>k</sub>, wkłady i wynik.</li>
+  <li><b>Ranking</b> bieżących ofert dopuszczalnych.</li>
+  <li><b>Niepewność</b> (<code>niepewnosc.monte_carlo</code>) i <b>wrażliwość</b> (<code>niepewnosc.wrazliwosc_wag</code>) dla ofert wiarygodnych.</li>
+  <li><b>Rekomendacja</b> (<code>rekomendacja.rekomenduj</code>): lider bez wysokiego ryzyka, F(s), λ·d, P(lepsza), decyzja i uzasadnienie.</li>
+</ol>
+<p>Całość uruchamia jedna funkcja <code>roomradar.analizuj(dane, preferencje)</code>. Obliczenia dla 100 ofert i 1500 symulacji trwają ok. 0,03 s, więc aplikacja przelicza wynik od razu po każdej zmianie.</p>
+
+<h3>4.4. Prezentacja i uzasadnienie rekomendacji</h3>
+<figure>
+<img class="shot" src="raport_z3/fig/app_1_glowny.png" style="width:100%">
+<figcaption>Rys. 3. Ekran główny: preferencje (po lewej), rekomendacja z uzasadnieniem i ranking</figcaption>
+</figure>
+<p>Rekomendacja jest wyświetlana jako kolorowa karta z decyzją, obok niej dwie liczby (lepsza od X% ofert z historii, szansa na lepszą przed terminem) i lista powodów zapisana zwykłym językiem. Pod nią są zakładki: ranking z ostrzeżeniami, wkład kryteriów (wykres skumulowany i opis mocnych i słabych stron), niepewność, wrażliwość na wagi, tło rynku, edycja ofert i oferty odrzucone. Każda liczba w uzasadnieniu da się sprawdzić w jednej z zakładek.</p>
+
+<!-- ============================================================ -->
+<h2 class="page-break">5. Testowanie, walidacja i kalibracja</h2>
+
+<h3>5.1. Weryfikacja poprawności działania prototypu</h3>
+<p>Poprawność sprawdza 16 testów automatycznych (<code>python -m pytest</code>, wszystkie przechodzą):</p>
+<table>
+  <tr><th style="width:28%">Obszar</th><th>Co sprawdzają testy</th></tr>
+  <tr><td>Dane</td><td>Punkty za umowę zgodne z kartą (A = 3, B = 2, F = 2); brakujące opłaty B szacowane medianą, oznaczone, z przedziałem.</td></tr>
+  <tr><td>Ograniczenia</td><td>C odrzucona za budżet, D za dojazd, A, B, E, F dopuszczalne; termin dostępności odrzuca ofertę dostępną zbyt późno.</td></tr>
+  <tr><td>Model</td><td>Funkcja wartości monotoniczna i obcięta do [0, 1]; wagi normalizowane, wagi ROC sumują się do 1 i maleją; wynik = suma wkładów; oferta tańsza przy pozostałych cechach równych ma wyższy wynik (dominacja); usunięcie oferty nie zmienia wyników innych.</td></tr>
+  <tr><td>Rekomendacja</td><td>Oferty z flagą wysokiego ryzyka nigdy nie są rekomendowane; „BRAK OFERT” przy budżecie 500 zł; P(lepsza) rośnie z liczbą przyszłych ofert, maleje z jakością oferty i wynosi 0 bez czasu; dłuższy horyzont nie zwiększa presji rezerwacji.</td></tr>
+  <tr><td>Niepewność</td><td>Monte Carlo powtarzalne przy tym samym ziarnie; P(1. miejsce) sumuje się do 1.</td></tr>
+  <tr><td>Interfejs</td><td>Aplikacja uruchamia się bez błędów w trybie suwaków, w trybie ROC, przy budżecie 1200 zł (tylko oferty ryzykowne) i 3000 zł.</td></tr>
+</table>
+
+<h3>5.2. Ocena adekwatności rozwiązania do problemu decyzyjnego</h3>
+<p><b>Zgodność z przykładem z karty problemu.</b> Dla ofert A, B, E, F karta (normalizacja min–max w obrębie 4 ofert) dawała kolejność A (0,60) &gt; E (0,51) &gt; F (0,48) &gt; B (0,45). Prototyp daje A (0,57) &gt; F (0,53) &gt; E (0,50) &gt; B (0,45). Lider i ostatnia oferta się zgadzają. E i F zamieniły się miejscami, bo karta pokazała już, że ich kolejność zależy od niepewnego kosztu B, czyli od skali wyznaczonej przez inną ofertę. Na stałych skalach o kolejności decydują tylko cechy E i F: F wygrywa lepszym stanem i powierzchnią.</p>
+<p><b>Odwracanie rang.</b> Usunięto po kolei każdą z 11 wiarygodnych ofert dopuszczalnych i sprawdzono kolejność pozostałych:</p>
+<table>
+  <tr><th>Normalizacja</th><th class="num">Próby, w których zmieniła się kolejność pozostałych</th><th class="num">Zmiana lidera</th></tr>
+  <tr class="bad"><td>min–max na bieżących ofertach (jak w karcie)</td><td class="num">6 z 11</td><td class="num">0 z 11</td></tr>
+  <tr><td>stałe skale (prototyp)</td><td class="num">0 z 11</td><td class="num">0 z 11</td></tr>
+</table>
+<p>Przykład: po usunięciu N19 przy min–max oferty N13 i F zamieniają się miejscami, choć żadna z nich się nie zmieniła. Dla studenta byłoby to niezrozumiałe, a przy zbiorze ofert zmieniającym się codziennie zdarzałoby się stale. To potwierdza wybór stałych skal.</p>
+<p><b>Zachowanie w sytuacjach granicznych</b> jest zgodne z intuicją: brak ofert → prośba o złagodzenie warunków; jedyne dopuszczalne oferty są ryzykowne → „NAJPIERW ZWERYFIKUJ”; zbliżający się termin → presja na rezerwację (5.4).</p>
+<p><b>Czego nie da się jeszcze ocenić.</b> Na danych fikcyjnych nie można sprawdzić, czy rekomendacje odpowiadają rzeczywistym wyborom studentów. Planowana walidacja: każdy członek zespołu ręcznie porządkuje 10 prawdziwych ofert według własnych preferencji, a następnie podaje te same preferencje systemowi; zgodność rankingów mierzymy współczynnikiem τ Kendalla, a oferty o największej rozbieżności analizujemy.</p>
+
+<h3>5.3. Weryfikacja i dostosowanie parametrów modelu</h3>
+<h4>Poprawki wprowadzone w trakcie implementacji</h4>
+<table>
+  <tr><th style="width:34%">Co wykazała weryfikacja</th><th>Jak to poprawiono</th></tr>
+  <tr><td>Oferta-oszustwo (N05: koszt 1130 zł, przedpłata, brak obejrzenia) była na 1. miejscu rankingu i dostawała rekomendację.</td><td>Rekomendacja dotyczy najlepszej oferty <b>bez wysokiego ryzyka</b>; ryzykowna oferta zostaje w rankingu z ostrzeżeniem i jest pomijana w MC i tle rynku.</td></tr>
+  <tr><td>Tło rynku zawierało bieżące oferty, więc lider był z definicji wysoko.</td><td>Tło tworzą tylko oferty historyczne.</td></tr>
+  <tr><td>Stały próg percentyla (np. 85%) dawał „rezerwuj teraz” we wszystkich badanych scenariuszach: najlepsza z ok. 12 ofert prawie zawsze przekracza 90. percentyl.</td><td>Zastąpiono go regułą optymalnego stopu z P(lepsza), która uwzględnia termin i tempo pojawiania się ofert.</td></tr>
+  <tr><td>Oferta lepsza od wszystkich ok. 20 ofert z historii dostawała P(lepsza) = 0%, czyli nieuzasadnioną pewność.</td><td>Poprawka na małą próbę: F(s) = (k + ½)/(N + 1). W scenariuszu bazowym P(lepsza) = 11% zamiast 0%.</td></tr>
+</table>
+
+<h4>Kalibracja parametrów</h4>
+<div class="two">
+<div>
+<p><b>Liczba symulacji MC.</b> P(1. miejsce) lidera N18, 10 powtórzeń z różnymi ziarnami:</p>
+<table>
+  <tr><th class="num">n</th><th class="num">średnia</th><th class="num">odch. std.</th></tr>
+  <tr><td class="num">100</td><td class="num">0,675</td><td class="num">0,045</td></tr>
+  <tr><td class="num">250</td><td class="num">0,648</td><td class="num">0,025</td></tr>
+  <tr><td class="num">500</td><td class="num">0,671</td><td class="num">0,016</td></tr>
+  <tr><td class="num">1000</td><td class="num">0,674</td><td class="num">0,009</td></tr>
+  <tr class="hl"><td class="num">2000</td><td class="num">0,671</td><td class="num">0,012</td></tr>
+  <tr><td class="num">5000</td><td class="num">0,667</td><td class="num">0,006</td></tr>
+</table>
+<p>Od ok. 1000 symulacji wynik waha się o ok. 1 pkt proc. Przyjęto 2000 w analizach i 1500 w aplikacji (szybsza reakcja interfejsu).</p>
+</div>
+<div>
+<p><b>Próg „podejrzanie tanio”.</b> Ile z 5 ofert o wzorcu oszustwa (przedpłata + brak obejrzenia) wykrywa sama reguła cenowa:</p>
+<table>
+  <tr><th class="num">próg</th><th class="num">oznaczone</th><th class="num">trafione</th><th class="num">fałszywe alarmy</th></tr>
+  <tr><td class="num">60%</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr class="hl"><td class="num">70%</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr>
+  <tr><td class="num">80%</td><td class="num">7</td><td class="num">5</td><td class="num">2</td></tr>
+  <tr><td class="num">90%</td><td class="num">20</td><td class="num">5</td><td class="num">15</td></tr>
+</table>
+<p>Przyjęto 70%: brak fałszywych alarmów, a piątą ofertę i tak wyłapuje reguła przedpłaty. Na prawdziwych danych próg trzeba skalibrować ponownie.</p>
+</div>
+</div>
+<p><b>Okno historii rynku.</b> Przy oknie 14 dni tło ma tylko 8 ofert, a w scenariuszu bez trzech najlepszych ofert decyzja zmienia się na „możesz poczekać” (P = 83%), podczas gdy przy 28–42 dniach jest „obejrzyj szybko” (P = 73–75%). Okno 56 dni nie dodaje ofert (dane obejmują 6 tygodni), więc tylko zaniża λ (0,39 zamiast 0,52 oferty/dzień). Przyjęto 42 dni, czyli cały dostępny zakres historii. Ogólna zasada: okno ≤ okres, z którego są dane, i ≥ ok. 15 ofert w tle.</p>
+
+<h3>5.4. Analiza wpływu zmiany danych lub preferencji na rekomendację</h3>
+<h4>Wrażliwość na wagi (scenariusz bazowy, lider N18)</h4>
+<table>
+  <tr><th>Kryterium</th><th class="num">Waga</th><th>Zwiększenie wagi zmienia lidera o</th><th>Zmniejszenie wagi zmienia lidera o</th></tr>
+  <tr class="hl"><td>Całkowity koszt</td><td class="num">30%</td><td>+4 pp → N06</td><td>nie zmienia</td></tr>
+  <tr class="hl"><td>Czas dojazdu</td><td class="num">25%</td><td>nie zmienia</td><td>−5 pp → N06</td></tr>
+  <tr><td>Stan i wyposażenie</td><td class="num">15%</td><td>+26 pp → F</td><td>−9 pp → N19</td></tr>
+  <tr><td>Powierzchnia</td><td class="num">10%</td><td>+6 pp → N19</td><td>nie zmienia</td></tr>
+  <tr><td>Warunki umowy</td><td class="num">10%</td><td>+11 pp → N19</td><td>nie zmienia</td></tr>
+  <tr><td>Kaucja</td><td class="num">5%</td><td>+22 pp → N06</td><td>nie zmienia</td></tr>
+  <tr><td>Liczba współlokatorów</td><td class="num">5%</td><td>nie zmienia</td><td>−5 pp → N06</td></tr>
+</table>
+<p>Rekomendacja jest najbardziej czuła na proporcję <b>koszt : dojazd</b>. Wystarczy przesunąć 4–5 pkt proc. wagi z dojazdu na koszt, żeby liderem została tańsza, ale dalej położona N06. Dlatego aplikacja pokazuje tę tabelę studentowi: jeśli nie jest pewien swoich wag, powinien obejrzeć obie oferty.</p>
+<figure>
+<img src="raport_z3/fig/4_wrazliwosc_koszt.png" style="width:88%">
+<figcaption>Rys. 4. Wynik pięciu najlepszych ofert w funkcji wagi kosztu; N18 i N06 przecinają się tuż nad wagą domyślną 30%</figcaption>
+</figure>
+
+<h4>Różne profile preferencji</h4>
+<table>
+  <tr><th>Profil</th><th>Wagi (koszt/dojazd/stan/m²/umowa/kaucja/współl.)</th><th>Top 3</th><th>Decyzja</th></tr>
+  <tr><td>domyślny</td><td>30/25/15/10/10/5/5</td><td>N18, N06, N19</td><td>rezerwuj N18</td></tr>
+  <tr><td>oszczędny</td><td>50/15/10/5/5/10/5</td><td>N06, N13, N18</td><td>rezerwuj N06</td></tr>
+  <tr><td>wygodny</td><td>15/35/20/15/5/5/5</td><td>N18, A, F</td><td>rezerwuj N18</td></tr>
+  <tr><td>bezpieczny najem</td><td>25/20/10/5/30/5/5</td><td>N19, N18, A</td><td>rezerwuj N19 (P = 46%)</td></tr>
+  <tr><td>ROC: dojazd &gt; koszt &gt; stan &gt; umowa &gt; …</td><td>23/37/16/7/11/2/4</td><td>N18, A, N06</td><td>rezerwuj N18</td></tr>
+</table>
+<p>Różne profile wskazują różnych liderów (N18, N06, N19), ale N18 jest w pierwszej trójce we wszystkich pięciu profilach, więc jest kandydatem odpornym na niepewność co do wag.</p>
+
+<h4>Zmiany danych i kontekstu</h4>
+<table>
+  <tr><th style="width:44%">Scenariusz</th><th>Oferta</th><th class="num">F(s)</th><th class="num">λ·d</th><th class="num">P(lepsza)</th><th>Decyzja</th></tr>
+  <tr><td>bazowy: 2000 zł, 50 min, przeprowadzka za 21 dni</td><td>N18</td><td class="num">100%</td><td class="num">11</td><td class="num">11%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>oferta N18 zniknęła z rynku</td><td>N06</td><td class="num">96%</td><td class="num">11,5</td><td class="num">31%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>po obejrzeniu N18 stan gorszy o 2 pkt</td><td>N06</td><td class="num">100%</td><td class="num">11</td><td class="num">11%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>przeprowadzka za 45 dni</td><td>N18</td><td class="num">100%</td><td class="num">42,9</td><td class="num">23%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>przeprowadzka za 5 dni</td><td>N19</td><td class="num">91%</td><td class="num">1,3</td><td class="num">8%</td><td>rezerwuj teraz</td></tr>
+  <tr class="hl"><td>zniknęły 3 najlepsze oferty, przeprowadzka za 21 dni</td><td>A</td><td class="num">77%</td><td class="num">11</td><td class="num">75%</td><td>obejrzyj szybko</td></tr>
+  <tr class="hl"><td>zniknęły 3 najlepsze oferty, przeprowadzka za 45 dni</td><td>N15</td><td class="num">83%</td><td class="num">42,9</td><td class="num">98%</td><td>możesz poczekać</td></tr>
+  <tr class="hl"><td>zniknęły 3 najlepsze oferty, przeprowadzka za 5 dni</td><td>N13</td><td class="num">73%</td><td class="num">1,3</td><td class="num">19%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>budżet 1700 zł</td><td>N06</td><td class="num">100%</td><td class="num">7</td><td class="num">11%</td><td>rezerwuj teraz</td></tr>
+  <tr><td>limit dojazdu 25 min</td><td>N18</td><td class="num">100%</td><td class="num">5</td><td class="num">11%</td><td>rezerwuj teraz</td></tr>
+</table>
+<p>Na bieżącym rynku są wyjątkowo dobre oferty, więc w większości scenariuszy wynik to „rezerwuj”. Gdy najlepsze oferty znikną, decyzja zależy już od czasu: przy przeciętnej ofercie (lepszej od ok. 75–80% historii) 5 dni każe brać, 21 dni każe obejrzeć i szukać dalej, a 45 dni pozwala czekać. Termin przeprowadzki może też zmienić samego lidera, bo zmienia zbiór ofert dostępnych na czas.</p>
+<figure>
+<img src="raport_z3/fig/5_czekac.png" style="width:88%">
+<figcaption>Rys. 5. P(lepsza i osiągalna oferta) w zależności od dni do przeprowadzki i jakości bieżącej oferty (λ = 0,52 oferty/dzień, q = 0,5)</figcaption>
+</figure>
+<p><b>Wrażliwość na q.</b> W scenariuszu „zniknęły 3 najlepsze, 21 dni” (oferta A) decyzja zależy od założonej skuteczności rezerwacji: q = 0,25 → rezerwuj (P = 49%), q = 0,5 → obejrzyj szybko (75%), q ≥ 0,75 → możesz poczekać (89–95%). Przy 45 dniach wynik „możesz poczekać” jest stały dla każdego q. Parametr q ma więc znaczenie tylko w sytuacjach granicznych i warto go oszacować na prawdziwych danych, np. jako odsetek ofert, które znikają przed upływem doby.</p>
+
+<!-- ============================================================ -->
+<h2>6. Interpretacja wyników</h2>
+
+<h3>6.1. Przykład działania SWD</h3>
+<p><b>Sytuacja.</b> Student PW (kampus główny) ma budżet 2000 zł, akceptuje do 50 min dojazdu, przeprowadza się za 21 dni i przyjmuje wagi domyślne. Na rynku jest 30 bieżących ofert. 18 z nich odpada na etapie ograniczeń: 13 ofert jest dostępnych zbyt późno, 4 przekraczają limit dojazdu, 4 budżet, 1 jest nieumeblowana (część ofert narusza kilka warunków naraz). Ranking obejmuje 12 ofert.</p>
+<figure>
+<img src="raport_z3/fig/1_ranking_wklad.png" style="width:92%">
+<figcaption>Rys. 6. Ranking 8 najlepszych ofert z rozbiciem wyniku na wkład kryteriów</figcaption>
+</figure>
+<table>
+  <tr><th class="num">Miejsce</th><th>Oferta</th><th class="num">Koszt</th><th class="num">Dojazd</th><th class="num">m²</th><th class="num">Stan</th><th class="num">Umowa</th><th class="num">Wynik</th><th class="num">P(1.)</th><th>Uwagi</th></tr>
+  <tr class="bad"><td class="num">1</td><td>N05 Żoliborz</td><td class="num">≈1130</td><td class="num">26</td><td class="num">15</td><td class="num">5</td><td class="num">2</td><td class="num">0,82</td><td class="num">–</td><td>ryzyko oszustwa</td></tr>
+  <tr class="hl"><td class="num">2</td><td>N18 Wola</td><td class="num">1660</td><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">2</td><td class="num">0,64</td><td class="num">69%</td><td>rekomendowana</td></tr>
+  <tr><td class="num">3</td><td>N06 Praga-Płn.</td><td class="num">1250</td><td class="num">30</td><td class="num">9</td><td class="num">3</td><td class="num">2</td><td class="num">0,61</td><td class="num">21%</td><td></td></tr>
+  <tr><td class="num">4</td><td>N19 Praga-Płn.</td><td class="num">≈1450</td><td class="num">28</td><td class="num">14</td><td class="num">2</td><td class="num">3</td><td class="num">0,59</td><td class="num">9%</td><td>opłaty szacowane</td></tr>
+  <tr><td class="num">5</td><td>A Ochota</td><td class="num">1850</td><td class="num">20</td><td class="num">12</td><td class="num">4</td><td class="num">3</td><td class="num">0,57</td><td class="num">1%</td><td>oferta z karty</td></tr>
+</table>
+<div class="two">
+<figure><img src="raport_z3/fig/2_niepewnosc.png" style="width:100%"><figcaption>Rys. 7. Zakres miejsc w 90% symulacji</figcaption></figure>
+<figure><img src="raport_z3/fig/3_rynek.png" style="width:100%"><figcaption>Rys. 8. N18 na tle 22 ofert historycznych</figcaption></figure>
+</div>
+<p><b>Rekomendacja systemu:</b> „<b>REZERWUJ TERAZ</b> – oferta N18”, z uzasadnieniem: N18 ma wynik 0,64 i jest lepsza od wszystkich 22 porównywalnych ofert z ostatnich 42 dni; do przeprowadzki pojawi się ok. 11 ofert spełniających warunki, a szansa, że trafi się i uda się zdobyć lepszą, wynosi 11%; oferta N05 ma wyższy wynik, ale ma trzy flagi oszustwa, więc nie jest rekomendowana; przy niepewnych danych N18 jest najlepsza w 69% symulacji (miejsca 1–3).</p>
+
+<h3>6.2. Interpretacja uzyskanych wyników</h3>
+<ul>
+  <li><b>Dlaczego N18?</b> Ma najkrótszy dojazd (13 min, +0,10 względem przeciętnej oferty) i dobry stan. Płaci za to małym pokojem (9 m², −0,04) i ceną nieco powyżej przeciętnej. Dla studenta, dla którego dojazd jest ważny, to rozsądny kompromis.</li>
+  <li><b>Jak pewna jest rekomendacja?</b> Pozycja N18 jest stabilna (zawsze w pierwszej trójce), ale nie przesądzona: w 21% symulacji wygrywa N06, a w 9% N19. Jednocześnie wybór jest czuły na wagi (+4 pkt proc. dla kosztu zmienia lidera na N06). Wniosek praktyczny: <b>obejrzeć N18 i N06</b>; obie są wyraźnie lepsze od historii rynku.</li>
+  <li><b>Czy czekać?</b> Nie. N18 jest lepsza od każdej oferty z ostatnich 6 tygodni, a do przeprowadzki zostały 3 tygodnie.</li>
+  <li><b>Wartość reguł ryzyka.</b> Bez nich system poleciłby ofertę N05, która ma wszystkie cechy oszustwa: koszt o ponad 30% poniżej mediany dzielnicy, prośbę o przelew przed obejrzeniem i brak możliwości obejrzenia.</li>
+</ul>
+
+<h3>6.3. Ograniczenia rozwiązania i źródła niepewności</h3>
+<table>
+  <tr><th style="width:30%">Ograniczenie</th><th>Skutek i możliwe rozwiązanie</th></tr>
+  <tr><td><b>Dane fikcyjne</b></td><td>Liczby w raporcie ilustrują działanie metod, a nie rynek warszawski. Wszystkie parametry kalibrowane na danych (skale, próg ceny, okno, q) trzeba przeliczyć na prawdziwych ofertach; skrypt <code>analiza.py</code> robi to automatycznie.</td></tr>
+  <tr><td>Liniowe funkcje wartości i addytywność</td><td>Zakładają, że np. każde 10 min dojazdu jest tak samo uciążliwe i że kryteria nie wchodzą w interakcje. Rozszerzenie: funkcje wartości nieliniowe pozyskiwane od użytkownika.</td></tr>
+  <tr><td>Wagi podawane wprost</td><td>Wagi bywają niespójne z rzeczywistymi wyborami (5.4: przesunięcie 4–5 pkt proc. zmienia lidera). Łagodzi to analiza wrażliwości i tryb ROC; można też dodać uczenie wag z decyzji użytkownika.</td></tr>
+  <tr><td>Model rynku w regule czekania</td><td>Zakłada stałe tempo pojawiania się ofert i niezależność ofert. W rzeczywistości rynek jest sezonowy (szczyt we wrześniu), więc λ powinna zależeć od pory roku.</td></tr>
+  <tr><td>Parametr q</td><td>Przyjęty, a nie zmierzony; decyduje w sytuacjach granicznych (5.4).</td></tr>
+  <tr><td>Reguły ryzyka</td><td>Wykrywają znane wzorce; nowe metody oszustw mogą nie zostać wykryte. Flaga nie jest dowodem oszustwa, a jej brak nie gwarantuje bezpieczeństwa.</td></tr>
+  <tr><td>Dojazd</td><td>Czasy wpisane do danych dla jednej lokalizacji (kampus główny PW), bez zapytań do API tras.</td></tr>
+  <tr><td>Niepewność modelowana</td><td>Opłaty, dojazd, stan; nie są modelowane np. zmiany ceny ani wiarygodność samego ogłoszenia poza regułami.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>7. Wykorzystanie GenAI i odpowiedzialność zespołu</h2>
+
+<h3>Jaki system i w jakim zakresie</h3>
+<p>Zespół korzystał z modelu językowego <b>Claude</b> (Anthropic) przez narzędzie Claude Code. Zakres użycia:</p>
+<ul>
+  <li>propozycja zestawu metod i porównanie alternatyw (AHP, TOPSIS, metody przewyższania), traktowane jako materiał do decyzji zespołu;</li>
+  <li>generowanie kodu prototypu (model, symulacja, aplikacja Streamlit), testów, skryptu analitycznego i fikcyjnego zbioru danych;</li>
+  <li>redakcja tekstu raportu, schematy i skład dokumentu.</li>
+</ul>
+
+<h3>Sposób weryfikacji</h3>
+<ul>
+  <li>Każdy wynik liczbowy w raporcie pochodzi ze skryptu <code>analiza.py</code> (plik <code>raport_z3/wyniki.json</code>), a nie z tekstu wygenerowanego przez model; można go odtworzyć jednym poleceniem.</li>
+  <li>Poprawność kodu sprawdza 16 testów automatycznych, w tym testy własności metody (monotoniczność, dominacja, brak odwracania rang).</li>
+  <li>Weryfikacja wyników ujawniła błędy w pierwszej wersji modelu (rekomendowanie oszustwa, „rezerwuj” w każdym scenariuszu, P = 0%), które zostały poprawione i opisane w 5.3.</li>
+  <li>Zespół przegląda kod i tekst, sprawdza zgodność z kartą problemu i odpowiada za całość pracy.</li>
+  <li>Dane w prototypie są oznaczone jako fikcyjne; raport nie zawiera liczb o rynku warszawskim przedstawianych jako fakty.</li>
+</ul>
+
+<h3>Elementy przygotowane samodzielnie</h3>
+<ul>
+  <li>problem decyzyjny, kryteria, ograniczenia i wagi domyślne (Zadanie 1);</li>
+  <li>wymagania wobec prototypu i scenariusz demonstracji;</li>
+  <li>decyzja o wyborze metod i narzędzi na podstawie przedstawionych porównań;</li>
+  <li>przegląd i ocena kodu, wyników i wniosków; przygotowanie prezentacji projektu.</li>
+</ul>
+
+</body>
+</html>

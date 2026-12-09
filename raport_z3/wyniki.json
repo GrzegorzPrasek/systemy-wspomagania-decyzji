@@ -1,0 +1,989 @@
+{
+ "dzis": "2026-12-09",
+ "dane": {
+  "liczba_ofert": 100,
+  "biezace": 30,
+  "historyczne": 70,
+  "oplaty_szacowane_proc": 0.24,
+  "mediana_oplat": 200.0,
+  "p25_oplat": 167.5,
+  "p75_oplat": 220.0,
+  "ryzyko_wysokie": 9,
+  "ryzyko_srednie": 10,
+  "mediana_kosztu": 1565.0
+ },
+ "zakresy": {
+  "koszt": [
+   1119.0,
+   2000.0
+  ],
+  "dojazd": [
+   10.0,
+   50.0
+  ],
+  "stan": [
+   5.0,
+   1.0
+  ],
+  "m2": [
+   15.0,
+   8.0
+  ],
+  "umowa": [
+   3.0,
+   0.0
+  ],
+  "kaucja": [
+   995.0,
+   3300.0
+  ],
+  "wspollokatorzy": [
+   0.0,
+   4.0
+  ]
+ },
+ "bazowy": {
+  "dopuszczalne": 12,
+  "odrzucone": 18,
+  "rynek": 22,
+  "decyzja": "REZERWUJ TERAZ",
+  "oferta": "N18",
+  "percentyl": 1.0,
+  "p_lepszej": 0.113,
+  "oczekiwane_oferty": 11.0,
+  "uzasadnienie": [
+   "Najlepsza wiarygodna oferta N18 (Wola) ma wynik 0.64 i jest lepsza od 100% porównywalnych ofert z ostatnich 42 dni.",
+   "Do przeprowadzki zostało 21 dni; w tym czasie pojawi się ok. 11 ofert spełniających Twoje warunki. Szansa, że trafi się i uda się zdobyć lepszą: 11%.",
+   "Ostrzeżenie: oferta N05 (Żoliborz) ma wyższy wynik, ale ma flagi typowe dla oszustwa (cena znacznie poniżej mediany dzielnicy, prośba o przelew przed obejrzeniem, brak możliwości obejrzenia), więc nie jest rekomendowana. Nie wpłacaj pieniędzy przed obejrzeniem pokoju i podpisaniem umowy.",
+   "Przy niepewnych danych oferta jest najlepsza spośród wiarygodnych w 69% symulacji (miejsca 1–3).",
+   "Czekanie raczej nie przyniesie lepszej oferty."
+  ],
+  "ranking": [
+   {
+    "miejsce": 1,
+    "id": "N05",
+    "dzielnica": "Żoliborz",
+    "koszt": 1130.0,
+    "szac": true,
+    "dojazd": 26,
+    "m2": 15,
+    "kaucja": 1600,
+    "stan": 5,
+    "wsp": 2,
+    "umowa": 2,
+    "wynik": 0.825,
+    "ryzyko": "wysokie",
+    "flagi": [
+     "cena znacznie poniżej mediany dzielnicy",
+     "prośba o przelew przed obejrzeniem",
+     "brak możliwości obejrzenia"
+    ]
+   },
+   {
+    "miejsce": 2,
+    "id": "N18",
+    "dzielnica": "Wola",
+    "koszt": 1660.0,
+    "szac": false,
+    "dojazd": 13,
+    "m2": 9,
+    "kaucja": 1200,
+    "stan": 4,
+    "wsp": 0,
+    "umowa": 2,
+    "wynik": 0.636,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 3,
+    "id": "N06",
+    "dzielnica": "Praga-Północ",
+    "koszt": 1250.0,
+    "szac": false,
+    "dojazd": 30,
+    "m2": 9,
+    "kaucja": 1000,
+    "stan": 3,
+    "wsp": 2,
+    "umowa": 2,
+    "wynik": 0.611,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 4,
+    "id": "N19",
+    "dzielnica": "Praga-Północ",
+    "koszt": 1450.0,
+    "szac": true,
+    "dojazd": 28,
+    "m2": 14,
+    "kaucja": 1900,
+    "stan": 2,
+    "wsp": 3,
+    "umowa": 3,
+    "wynik": 0.591,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 5,
+    "id": "A",
+    "dzielnica": "Ochota",
+    "koszt": 1850.0,
+    "szac": false,
+    "dojazd": 20,
+    "m2": 12,
+    "kaucja": 1700,
+    "stan": 4,
+    "wsp": 2,
+    "umowa": 3,
+    "wynik": 0.568,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 6,
+    "id": "N13",
+    "dzielnica": "Targówek",
+    "koszt": 1250.0,
+    "szac": true,
+    "dojazd": 36,
+    "m2": 8,
+    "kaucja": 800,
+    "stan": 3,
+    "wsp": 1,
+    "umowa": 1,
+    "wynik": 0.539,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 7,
+    "id": "F",
+    "dzielnica": "Wola",
+    "koszt": 1950.0,
+    "szac": false,
+    "dojazd": 25,
+    "m2": 13,
+    "kaucja": 2000,
+    "stan": 5,
+    "wsp": 1,
+    "umowa": 2,
+    "wynik": 0.527,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 8,
+    "id": "E",
+    "dzielnica": "Mokotów",
+    "koszt": 1700.0,
+    "szac": false,
+    "dojazd": 30,
+    "m2": 10,
+    "kaucja": 1700,
+    "stan": 3,
+    "wsp": 1,
+    "umowa": 3,
+    "wynik": 0.503,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 9,
+    "id": "N08",
+    "dzielnica": "Ursynów",
+    "koszt": 1650.0,
+    "szac": false,
+    "dojazd": 37,
+    "m2": 10,
+    "kaucja": 2200,
+    "stan": 4,
+    "wsp": 2,
+    "umowa": 3,
+    "wynik": 0.49,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 10,
+    "id": "N09",
+    "dzielnica": "Wola",
+    "koszt": 1750.0,
+    "szac": true,
+    "dojazd": 25,
+    "m2": 10,
+    "kaucja": 1600,
+    "stan": 3,
+    "wsp": 2,
+    "umowa": 2,
+    "wynik": 0.473,
+    "ryzyko": "brak",
+    "flagi": []
+   },
+   {
+    "miejsce": 11,
+    "id": "N04",
+    "dzielnica": "Praga-Północ",
+    "koszt": 1640.0,
+    "szac": false,
+    "dojazd": 31,
+    "m2": 12,
+    "kaucja": 2100,
+    "stan": 4,
+    "wsp": 2,
+    "umowa": 0,
+    "wynik": 0.462,
+    "ryzyko": "średnie",
+    "flagi": [
+     "brak umowy pisemnej"
+    ]
+   },
+   {
+    "miejsce": 12,
+    "id": "B",
+    "dzielnica": "Bemowo",
+    "koszt": 1600.0,
+    "szac": true,
+    "dojazd": 45,
+    "m2": 14,
+    "kaucja": 1400,
+    "stan": 3,
+    "wsp": 3,
+    "umowa": 2,
+    "wynik": 0.449,
+    "ryzyko": "brak",
+    "flagi": []
+   }
+  ],
+  "odrzucone_powody": {
+   "N01": [
+    "dostępny dopiero od 2027-01-22"
+   ],
+   "N02": [
+    "dojazd 54 min > limit 50 min"
+   ],
+   "N03": [
+    "koszt 2160 zł > budżet 2000 zł",
+    "dostępny dopiero od 2027-01-18"
+   ],
+   "N07": [
+    "dojazd 55 min > limit 50 min"
+   ],
+   "N10": [
+    "koszt 2110 zł > budżet 2000 zł"
+   ],
+   "N11": [
+    "dostępny dopiero od 2027-01-13"
+   ],
+   "N12": [
+    "dostępny dopiero od 2027-01-05"
+   ],
+   "N14": [
+    "dostępny dopiero od 2027-01-11"
+   ],
+   "N15": [
+    "dostępny dopiero od 2027-01-04"
+   ],
+   "N16": [
+    "dostępny dopiero od 2027-01-13",
+    "nieumeblowany"
+   ],
+   "N17": [
+    "koszt 2070 zł > budżet 2000 zł",
+    "dostępny dopiero od 2027-01-13"
+   ],
+   "N20": [
+    "dojazd 64 min > limit 50 min",
+    "dostępny dopiero od 2027-01-12"
+   ],
+   "N21": [
+    "dostępny dopiero od 2027-01-07"
+   ],
+   "N22": [
+    "dostępny dopiero od 2027-01-11"
+   ],
+   "N23": [
+    "dostępny dopiero od 2026-12-31"
+   ],
+   "N24": [
+    "dostępny dopiero od 2027-01-04"
+   ],
+   "C": [
+    "koszt 2300 zł > budżet 2000 zł"
+   ],
+   "D": [
+    "dojazd 65 min > limit 50 min"
+   ]
+  },
+  "wyjasnienia": {
+   "N05": "mocne strony: całkowity koszt miesięczny (+0.16), stan i wyposażenie (+0.07)",
+   "N18": "mocne strony: czas dojazdu (+0.10), stan i wyposażenie (+0.03); słabe strony: powierzchnia (-0.04), całkowity koszt miesięczny (-0.02)",
+   "N06": "mocne strony: całkowity koszt miesięczny (+0.12), kaucja (+0.02); słabe strony: powierzchnia (-0.04), stan i wyposażenie (-0.01)",
+   "N19": "mocne strony: całkowity koszt miesięczny (+0.05), warunki umowy (+0.03); słabe strony: stan i wyposażenie (-0.04), liczba współlokatorów (-0.02)",
+   "A": "mocne strony: czas dojazdu (+0.06), warunki umowy (+0.03); słabe strony: całkowity koszt miesięczny (-0.08)"
+  }
+ },
+ "mc": [
+  {
+   "id": "N18",
+   "p_pierwsze": 0.686,
+   "miejsce_p05": 1,
+   "miejsce_p95": 3,
+   "wynik_p05": 0.591,
+   "wynik_p95": 0.676,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N06",
+   "p_pierwsze": 0.211,
+   "miejsce_p05": 1,
+   "miejsce_p95": 4,
+   "wynik_p05": 0.558,
+   "wynik_p95": 0.653,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N19",
+   "p_pierwsze": 0.088,
+   "miejsce_p05": 1,
+   "miejsce_p95": 5,
+   "wynik_p05": 0.532,
+   "wynik_p95": 0.64,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "A",
+   "p_pierwsze": 0.011,
+   "miejsce_p05": 2,
+   "miejsce_p95": 6,
+   "wynik_p05": 0.518,
+   "wynik_p95": 0.608,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N13",
+   "p_pierwsze": 0.003,
+   "miejsce_p05": 3,
+   "miejsce_p95": 8,
+   "wynik_p05": 0.477,
+   "wynik_p95": 0.587,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "F",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 5,
+   "miejsce_p95": 9,
+   "wynik_p05": 0.476,
+   "wynik_p95": 0.535,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "E",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 5,
+   "miejsce_p95": 10,
+   "wynik_p05": 0.448,
+   "wynik_p95": 0.545,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N08",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 5,
+   "miejsce_p95": 11,
+   "wynik_p05": 0.433,
+   "wynik_p95": 0.532,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N09",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 6,
+   "miejsce_p95": 11,
+   "wynik_p05": 0.416,
+   "wynik_p95": 0.522,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "N04",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 7,
+   "miejsce_p95": 11,
+   "wynik_p05": 0.392,
+   "wynik_p95": 0.5,
+   "p_przekroczenia_budzetu": 0.0
+  },
+  {
+   "id": "B",
+   "p_pierwsze": 0.0,
+   "miejsce_p05": 7,
+   "miejsce_p95": 11,
+   "wynik_p05": 0.382,
+   "wynik_p95": 0.498,
+   "p_przekroczenia_budzetu": 0.0
+  }
+ ],
+ "wrazliwosc": [
+  {
+   "kryterium": "koszt",
+   "waga_pp": 30,
+   "zmiana_w_gore_pp": 4,
+   "nowy_lider_w_gore": "N06",
+   "zmiana_w_dol_pp": null,
+   "nowy_lider_w_dol": null
+  },
+  {
+   "kryterium": "dojazd",
+   "waga_pp": 25,
+   "zmiana_w_gore_pp": null,
+   "nowy_lider_w_gore": null,
+   "zmiana_w_dol_pp": 5,
+   "nowy_lider_w_dol": "N06"
+  },
+  {
+   "kryterium": "stan",
+   "waga_pp": 15,
+   "zmiana_w_gore_pp": 26,
+   "nowy_lider_w_gore": "F",
+   "zmiana_w_dol_pp": 9,
+   "nowy_lider_w_dol": "N19"
+  },
+  {
+   "kryterium": "m2",
+   "waga_pp": 10,
+   "zmiana_w_gore_pp": 6,
+   "nowy_lider_w_gore": "N19",
+   "zmiana_w_dol_pp": null,
+   "nowy_lider_w_dol": null
+  },
+  {
+   "kryterium": "umowa",
+   "waga_pp": 10,
+   "zmiana_w_gore_pp": 11,
+   "nowy_lider_w_gore": "N19",
+   "zmiana_w_dol_pp": null,
+   "nowy_lider_w_dol": null
+  },
+  {
+   "kryterium": "kaucja",
+   "waga_pp": 5,
+   "zmiana_w_gore_pp": 22,
+   "nowy_lider_w_gore": "N06",
+   "zmiana_w_dol_pp": null,
+   "nowy_lider_w_dol": null
+  },
+  {
+   "kryterium": "wspollokatorzy",
+   "waga_pp": 5,
+   "zmiana_w_gore_pp": null,
+   "nowy_lider_w_gore": null,
+   "zmiana_w_dol_pp": 5,
+   "nowy_lider_w_dol": "N06"
+  }
+ ],
+ "profile": [
+  {
+   "profil": "domyślny",
+   "wagi": {
+    "koszt": 0.3,
+    "dojazd": 0.25,
+    "stan": 0.15,
+    "m2": 0.1,
+    "umowa": 0.1,
+    "kaucja": 0.05,
+    "wspollokatorzy": 0.05
+   },
+   "top3": [
+    "N18",
+    "N06",
+    "N19"
+   ],
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "p_lepszej": 0.113
+  },
+  {
+   "profil": "oszczędny",
+   "wagi": {
+    "koszt": 0.5,
+    "dojazd": 0.15,
+    "stan": 0.1,
+    "m2": 0.05,
+    "umowa": 0.05,
+    "kaucja": 0.1,
+    "wspollokatorzy": 0.05
+   },
+   "top3": [
+    "N06",
+    "N13",
+    "N18"
+   ],
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "p_lepszej": 0.113
+  },
+  {
+   "profil": "wygodny",
+   "wagi": {
+    "koszt": 0.15,
+    "dojazd": 0.35,
+    "stan": 0.2,
+    "m2": 0.15,
+    "umowa": 0.05,
+    "kaucja": 0.05,
+    "wspollokatorzy": 0.05
+   },
+   "top3": [
+    "N18",
+    "A",
+    "F"
+   ],
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "p_lepszej": 0.113
+  },
+  {
+   "profil": "bezpieczny najem",
+   "wagi": {
+    "koszt": 0.25,
+    "dojazd": 0.2,
+    "stan": 0.1,
+    "m2": 0.05,
+    "umowa": 0.3,
+    "kaucja": 0.05,
+    "wspollokatorzy": 0.05
+   },
+   "top3": [
+    "N19",
+    "N18",
+    "A"
+   ],
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 0.909,
+   "p_lepszej": 0.459
+  },
+  {
+   "profil": "ROC: dojazd > koszt > stan > …",
+   "wagi": {
+    "koszt": 0.23,
+    "dojazd": 0.37,
+    "stan": 0.16,
+    "m2": 0.07,
+    "umowa": 0.11,
+    "kaucja": 0.02,
+    "wspollokatorzy": 0.04
+   },
+   "top3": [
+    "N18",
+    "A",
+    "N06"
+   ],
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "p_lepszej": 0.113
+  }
+ ],
+ "scenariusze": [
+  {
+   "scenariusz": "bazowy (budżet 2000 zł, 50 min, przeprowadzka za 21 dni)",
+   "oferta": "N18",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "n": 11.0,
+   "p_lepszej": 0.113
+  },
+  {
+   "scenariusz": "oferta N18 zniknęła z rynku",
+   "oferta": "N06",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 0.957,
+   "n": 11.5,
+   "p_lepszej": 0.306
+  },
+  {
+   "scenariusz": "po obejrzeniu N18: stan gorszy o 2 pkt",
+   "oferta": "N06",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "n": 11.0,
+   "p_lepszej": 0.113
+  },
+  {
+   "scenariusz": "przeprowadzka za 45 dni",
+   "oferta": "N18",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "n": 42.857,
+   "p_lepszej": 0.231
+  },
+  {
+   "scenariusz": "przeprowadzka za 5 dni",
+   "oferta": "N19",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 0.909,
+   "n": 1.31,
+   "p_lepszej": 0.081
+  },
+  {
+   "scenariusz": "zniknęły 3 najlepsze oferty (N18, N06, N19), przeprowadzka za 21 dni",
+   "oferta": "A",
+   "decyzja": "OBEJRZYJ SZYBKO",
+   "percentyl": 0.773,
+   "n": 11.0,
+   "p_lepszej": 0.754
+  },
+  {
+   "scenariusz": "zniknęły 3 najlepsze oferty, przeprowadzka za 45 dni",
+   "oferta": "N15",
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "percentyl": 0.825,
+   "n": 42.857,
+   "p_lepszej": 0.984
+  },
+  {
+   "scenariusz": "zniknęły 3 najlepsze oferty, przeprowadzka za 5 dni",
+   "oferta": "N13",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 0.727,
+   "n": 1.31,
+   "p_lepszej": 0.187
+  },
+  {
+   "scenariusz": "budżet 1700 zł",
+   "oferta": "N06",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "n": 7.0,
+   "p_lepszej": 0.111
+  },
+  {
+   "scenariusz": "limit dojazdu 25 min",
+   "oferta": "N18",
+   "decyzja": "REZERWUJ TERAZ",
+   "percentyl": 1.0,
+   "n": 5.0,
+   "p_lepszej": 0.109
+  }
+ ],
+ "karta_nowa_metoda": {
+  "A": 0.568,
+  "B": 0.449,
+  "E": 0.503,
+  "F": 0.527
+ },
+ "odwracanie_rang": {
+  "liczba_prob": 11,
+  "minmax_proby_ze_zmiana": 6,
+  "minmax_proby_ze_zmiana_lidera": 0,
+  "stale_proby_ze_zmiana": 0,
+  "przyklad": {
+   "usunieta": "N19",
+   "minmax_zmiany": 6,
+   "minmax_lider_zmieniony": false,
+   "stale_zmiany": 0,
+   "minmax_przed": [
+    "N18",
+    "N06",
+    "A",
+    "N13",
+    "F",
+    "E"
+   ],
+   "minmax_po": [
+    "N18",
+    "N06",
+    "A",
+    "F",
+    "N13",
+    "N08"
+   ]
+  }
+ },
+ "kalibracja_mc": [
+  {
+   "n": 100,
+   "srednia": 0.675,
+   "odch_std": 0.045
+  },
+  {
+   "n": 250,
+   "srednia": 0.648,
+   "odch_std": 0.025
+  },
+  {
+   "n": 500,
+   "srednia": 0.671,
+   "odch_std": 0.016
+  },
+  {
+   "n": 1000,
+   "srednia": 0.674,
+   "odch_std": 0.009
+  },
+  {
+   "n": 2000,
+   "srednia": 0.671,
+   "odch_std": 0.012
+  },
+  {
+   "n": 5000,
+   "srednia": 0.667,
+   "odch_std": 0.006
+  }
+ ],
+ "kalibracja_progu_ceny": [
+  {
+   "prog": 0.6,
+   "oznaczone": 0,
+   "trafione": 0,
+   "falszywe_alarmy": 0,
+   "wzorce_ogolem": 5
+  },
+  {
+   "prog": 0.7,
+   "oznaczone": 4,
+   "trafione": 4,
+   "falszywe_alarmy": 0,
+   "wzorce_ogolem": 5
+  },
+  {
+   "prog": 0.8,
+   "oznaczone": 7,
+   "trafione": 5,
+   "falszywe_alarmy": 2,
+   "wzorce_ogolem": 5
+  },
+  {
+   "prog": 0.9,
+   "oznaczone": 20,
+   "trafione": 5,
+   "falszywe_alarmy": 15,
+   "wzorce_ogolem": 5
+  }
+ ],
+ "kalibracja_zakresow": {
+  "koszt": {
+   "stale": [
+    1119.0,
+    2000.0
+   ],
+   "minmax_biezace": [
+    1250.0,
+    1950.0
+   ]
+  },
+  "dojazd": {
+   "stale": [
+    10.0,
+    50.0
+   ],
+   "minmax_biezace": [
+    13.0,
+    45.0
+   ]
+  },
+  "stan": {
+   "stale": [
+    5.0,
+    1.0
+   ],
+   "minmax_biezace": [
+    2.0,
+    5.0
+   ]
+  },
+  "m2": {
+   "stale": [
+    15.0,
+    8.0
+   ],
+   "minmax_biezace": [
+    8.0,
+    14.0
+   ]
+  },
+  "umowa": {
+   "stale": [
+    3.0,
+    0.0
+   ],
+   "minmax_biezace": [
+    0.0,
+    3.0
+   ]
+  },
+  "kaucja": {
+   "stale": [
+    995.0,
+    3300.0
+   ],
+   "minmax_biezace": [
+    800.0,
+    2200.0
+   ]
+  },
+  "wspollokatorzy": {
+   "stale": [
+    0.0,
+    4.0
+   ],
+   "minmax_biezace": [
+    0.0,
+    3.0
+   ]
+  }
+ },
+ "kalibracja_okna": [
+  {
+   "okno_dni": 14,
+   "scenariusz": "bazowy",
+   "ofert_w_tle": 8,
+   "lambda": 0.571,
+   "percentyl": 1.0,
+   "p_lepszej": 0.287,
+   "decyzja": "REZERWUJ TERAZ"
+  },
+  {
+   "okno_dni": 14,
+   "scenariusz": "bez 3 najlepszych",
+   "ofert_w_tle": 8,
+   "lambda": 0.571,
+   "percentyl": 0.75,
+   "p_lepszej": 0.834,
+   "decyzja": "MOŻESZ POCZEKAĆ"
+  },
+  {
+   "okno_dni": 28,
+   "scenariusz": "bazowy",
+   "ofert_w_tle": 15,
+   "lambda": 0.536,
+   "percentyl": 1.0,
+   "p_lepszej": 0.162,
+   "decyzja": "REZERWUJ TERAZ"
+  },
+  {
+   "okno_dni": 28,
+   "scenariusz": "bez 3 najlepszych",
+   "ofert_w_tle": 15,
+   "lambda": 0.536,
+   "percentyl": 0.8,
+   "p_lepszej": 0.728,
+   "decyzja": "OBEJRZYJ SZYBKO"
+  },
+  {
+   "okno_dni": 42,
+   "scenariusz": "bazowy",
+   "ofert_w_tle": 22,
+   "lambda": 0.524,
+   "percentyl": 1.0,
+   "p_lepszej": 0.113,
+   "decyzja": "REZERWUJ TERAZ"
+  },
+  {
+   "okno_dni": 42,
+   "scenariusz": "bez 3 najlepszych",
+   "ofert_w_tle": 22,
+   "lambda": 0.524,
+   "percentyl": 0.773,
+   "p_lepszej": 0.754,
+   "decyzja": "OBEJRZYJ SZYBKO"
+  },
+  {
+   "okno_dni": 56,
+   "scenariusz": "bazowy",
+   "ofert_w_tle": 22,
+   "lambda": 0.393,
+   "percentyl": 1.0,
+   "p_lepszej": 0.086,
+   "decyzja": "REZERWUJ TERAZ"
+  },
+  {
+   "okno_dni": 56,
+   "scenariusz": "bez 3 najlepszych",
+   "ofert_w_tle": 22,
+   "lambda": 0.393,
+   "percentyl": 0.773,
+   "p_lepszej": 0.65,
+   "decyzja": "OBEJRZYJ SZYBKO"
+  }
+ ],
+ "kalibracja_q": [
+  {
+   "dni": 21,
+   "q": 0.25,
+   "p_lepszej": 0.492,
+   "decyzja": "REZERWUJ TERAZ",
+   "oferta": "A",
+   "percentyl": 0.773,
+   "n": 11.0
+  },
+  {
+   "dni": 21,
+   "q": 0.5,
+   "p_lepszej": 0.754,
+   "decyzja": "OBEJRZYJ SZYBKO",
+   "oferta": "A",
+   "percentyl": 0.773,
+   "n": 11.0
+  },
+  {
+   "dni": 21,
+   "q": 0.75,
+   "p_lepszej": 0.886,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "A",
+   "percentyl": 0.773,
+   "n": 11.0
+  },
+  {
+   "dni": 21,
+   "q": 1.0,
+   "p_lepszej": 0.951,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "A",
+   "percentyl": 0.773,
+   "n": 11.0
+  },
+  {
+   "dni": 45,
+   "q": 0.25,
+   "p_lepszej": 0.865,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "N15",
+   "percentyl": 0.825,
+   "n": 42.857
+  },
+  {
+   "dni": 45,
+   "q": 0.5,
+   "p_lepszej": 0.984,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "N15",
+   "percentyl": 0.825,
+   "n": 42.857
+  },
+  {
+   "dni": 45,
+   "q": 0.75,
+   "p_lepszej": 0.998,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "N15",
+   "percentyl": 0.825,
+   "n": 42.857
+  },
+  {
+   "dni": 45,
+   "q": 1.0,
+   "p_lepszej": 1.0,
+   "decyzja": "MOŻESZ POCZEKAĆ",
+   "oferta": "N15",
+   "percentyl": 0.825,
+   "n": 42.857
+  }
+ ],
+ "lambda_bazowa": 0.524
+}
